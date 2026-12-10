@@ -460,10 +460,21 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 mt-10 border-t border-white/15 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-purple-200">
-        <p>
+      <div className="max-w-7xl mx-auto px-6 mt-10 border-t border-white/15 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-purple-200">
+        <p className="text-center md:text-left">
           © {new Date().getFullYear()} Team Excellent Career Institute. All
           rights reserved.
+        </p>
+        <p className="text-center text-purple-200/90">
+          Developed and maintained by{" "}
+          <a
+            href="https://webfloratechnologies.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-white underline underline-offset-4 decoration-white/40 hover:decoration-white transition-colors"
+          >
+            Webflora Technologies
+          </a>
         </p>
         <div className="flex items-center gap-6">
           <Link
