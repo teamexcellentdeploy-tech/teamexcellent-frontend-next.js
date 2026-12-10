@@ -46,8 +46,8 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "48x48" },
       { url: "/Favicon.webp", type: "image/webp" },
+      { url: "/logo192.png", type: "image/png", sizes: "192x192" },
     ],
     apple: "/logo192.png",
   },
