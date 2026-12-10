@@ -5,7 +5,7 @@ import { LogOut } from "lucide-react";
 import * as XLSX from "xlsx";
 import { authAPI, marksAPI } from "@/lib/api";
 import TeamExcellent from "@/assets/TeamExcellent.webp";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import AdminNav from "@/components/AdminNav";
 
@@ -91,12 +91,14 @@ const AdminMarks = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [search, setSearch] = useState("");
   const router = useRouter();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleAuthChange = () => {
       setIsLoggedIn(!!localStorage.getItem("adminToken"));
     };
 
+    handleAuthChange();
     window.addEventListener("forceLogout", handleAuthChange);
     window.addEventListener("storage", handleAuthChange);
 
@@ -135,12 +137,17 @@ const AdminMarks = () => {
     e.preventDefault();
     try {
       setIsLoading(true);
-      const { data } = await authAPI.login(loginForm);
+      const { data } = await authAPI.login({
+        email: loginForm.email.trim(),
+        password: loginForm.password,
+      });
       if (data?.token) {
         localStorage.setItem("adminToken", data.token);
         setIsLoggedIn(true);
         toast.success("Login successful!");
-        router.push('/admin');
+        if (pathname === "/admin-login") {
+          router.push("/admin");
+        }
       } else {
         toast.error("Login failed");
       }
