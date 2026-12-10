@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import Class8View from "@/components/pages/Class8View";
+import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import {
+  buildCourseSchema,
+  buildPageGraph,
+  buildPageMetadata,
+} from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Class 8 Foundation Course in Patna | Team Excellent",
+  description: "Start building strong basic concepts early with our school foundation course for Class 8 in Patna. Prepare for Science, Math, and Mental Ability.",
+  
+  path: "/class-8-in-patna",
+});
+
+export default function Page() {
+  const nodes = buildPageGraph({
+    path: "/class-8-in-patna",
+    title: "Class 8 Foundation Course in Patna | Team Excellent",
+    description:
+      "Start building strong basic concepts early with our school foundation course for Class 8 in Patna. Prepare for Science, Math, and Mental Ability.",
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: "Foundation Courses (Class 6-10)", path: "/class-6-to-10" },
+      { name: "Class 8 Foundation in Patna", path: "/class-8-in-patna" },
+    ],
+    extraNodes: [
+      buildCourseSchema({
+        name: "Class 8 Foundation Course",
+        description:
+          "Start building strong basic concepts early with our school foundation course for Class 8 in Patna. Prepare for Science, Math, and Mental Ability.",
+        path: "/class-8-in-patna",
+        educationalLevel: "Class 8",
+      }),
+    ],
+  });
+
+  return (
+    <>
+      <SchemaMarkup nodes={nodes} />
+      <Class8View />
+    </>
+  );
+}
