@@ -45,8 +45,11 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/Favicon.webp",
-    apple: "/Favicon.webp",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/Favicon.webp", type: "image/webp" },
+    ],
+    apple: "/logo192.png",
   },
   verification: {
     google: "Fyk-0aAvQv7Vk_18OmIA5B7Mn6MnJofTfs7ehmTB9P0",
