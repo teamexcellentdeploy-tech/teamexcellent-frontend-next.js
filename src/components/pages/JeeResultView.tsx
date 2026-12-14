@@ -7,6 +7,7 @@ import ProgramHero from "@/components/ProgramHero";
 import StudentShowcaseSection from "@/components/StudentShowcaseSection";
 import FAQSection from "@/components/FAQSection";
 import ExploreLinks from "@/components/ExploreLinks";
+import { JEE_RESULT_FAQS } from "@/lib/extraFaqs";
 import { Search, ChevronRight, Award, Download, Users, Star } from "lucide-react";
 
 export default function JeeResult() {
@@ -87,23 +88,7 @@ export default function JeeResult() {
     },
   ];
 
-  const resultFaqs = [
-    {
-      question: "How are IIT-JEE results verified at Team Excellent?",
-      answer:
-        "All JEE Main percentiles and JEE Advanced ranks published by Team Excellent Career Institute are authenticated with official NTA roll numbers, scorecards, and JoSAA admission allotment letters. Verification records are open for inspection at our Patna center.",
-    },
-    {
-      question: "How many Team Excellent students qualified for JEE Advanced in 2025?",
-      answer:
-        "Over 85% of our classroom batch students qualified for JEE Advanced in 2025, with multiple students scoring above the 99th percentile in JEE Main.",
-    },
-    {
-      question: "Which IITs and NITs have Team Excellent students been admitted to?",
-      answer:
-        "Our students have secured admissions in top institutions including IIT Kharagpur, IIT BHU, IIT Gandhinagar, IIT Dharwad, NIT Trichy, NIT Surathkal, NIT Patna, and IIIT Allahabad.",
-    },
-  ];
+  const resultFaqs = JEE_RESULT_FAQS;
 
   const filteredUpdates = updates.filter((update) =>
     update.title.toLowerCase().includes(searchTerm.toLowerCase())

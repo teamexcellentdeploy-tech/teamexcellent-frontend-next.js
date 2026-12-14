@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import JeeClass11View from "@/components/pages/JeeClass11View";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import {
+  JEE_COURSES,
+  SITE_URL,
   buildCourseSchema,
-  buildFaqSchema,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
@@ -62,41 +63,33 @@ const IIT_JEE_FAQS = [
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "IIT JEE Coaching in Patna 2027 | Main + Advanced | Team Excellent",
+  title: "IIT JEE Coaching in Patna 2027 | Team Excellent",
   description:
-    "IIT JEE coaching in Patna with IITian mentors. Complete Main + Advanced roadmap for Class 11, 12 & droppers, weekly tests, fees & a free demo class.",
+    "2-year IIT-JEE Main & Advanced classroom program in Patna with IITian mentors, graded practice sheets, weekly CBT tests & T-MAT scholarships.",
   keywords:
     "IIT JEE coaching in Patna, IIT coaching in Patna, Main and Advanced coaching Patna, Class 11 IIT JEE Patna, JoSAA IIT preparation Patna, Team Excellent Patna",
   path: "/iit-jee-coaching-in-patna",
 });
 
 export default function Page() {
+  const course = JEE_COURSES[0];
   const nodes = buildPageGraph({
     path: "/iit-jee-coaching-in-patna",
-    title: "IIT JEE Coaching in Patna 2027 | Main + Advanced | Team Excellent",
-    description:
-      "IIT JEE coaching in Patna with IITian mentors. Complete Main + Advanced roadmap for Class 11, 12 & droppers, weekly tests, fees & a free demo class.",
+    title: course.name,
+    description: course.description,
+    mainEntity: { "@id": `${SITE_URL}/iit-jee-coaching-in-patna#course` },
     breadcrumbs: [
       { name: "Home", path: "/" },
       {
-        name: "Best JEE Coaching in Patna",
+        name: "JEE Coaching in Patna: Programs, Fees & How to Choose",
         path: "/best-jee-coaching-in-patna",
       },
       {
-        name: "IIT JEE Coaching in Patna",
+        name: course.name,
         path: "/iit-jee-coaching-in-patna",
       },
     ],
-    extraNodes: [
-      buildCourseSchema({
-        name: "IIT JEE Coaching in Patna: Main + Advanced Roadmap",
-        description:
-          "IIT JEE coaching in Patna with IITian mentors. Complete Main + Advanced roadmap for Class 11, 12 & droppers, weekly tests, fees & a free demo class.",
-        path: "/iit-jee-coaching-in-patna",
-        educationalLevel: "Class 11 & Class 12 (2-Year Classroom)",
-      }),
-      buildFaqSchema(IIT_JEE_FAQS),
-    ],
+    extraNodes: [buildCourseSchema(course)],
   });
 
   return (

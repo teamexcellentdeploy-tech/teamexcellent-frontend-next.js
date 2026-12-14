@@ -18,6 +18,7 @@ import TrustedSection from "@/components/TrustedSection"
 import Testimonials from "@/components/Testimonials"
 import ExploreLinks from "@/components/ExploreLinks"
 import StudyMaterialSection from "@/components/StudyMaterialSection"
+import FaqSchema from "@/components/seo/FaqSchema"
 
 export default function NeetClass12() {
   const [isOpen, setIsOpen] = useState(false)
@@ -312,6 +313,7 @@ export default function NeetClass12() {
               <h2 id="faqs" className="scroll-mt-24 text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#1E1B4B] mt-3">
                 Got Questions About Class 12 NEET Prep?
               </h2>
+              <FaqSchema faqs={faqs} title="Got Questions About Class 12 NEET Prep?" />
             </div>
 
             <div className="max-w-4xl mx-auto space-y-4">

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import JeeAdvancedCoachingView from "@/components/pages/JeeAdvancedCoachingView";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import {
+  JEE_COURSES,
   buildCourseSchema,
-  buildFaqSchema,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
@@ -79,30 +79,21 @@ export const metadata: Metadata = buildPageMetadata({
 export default function Page() {
   const nodes = buildPageGraph({
     path: "/jee-advanced-coaching-in-patna",
-    title:
-      "JEE Advanced Coaching in Patna 2027 | IITian Mentors | Team Excellent",
+    title: "JEE Advanced Coaching in Patna",
     description:
-      "JEE Advanced coaching in Patna: multi-concept problem solving, Advanced-pattern mocks and 1-on-1 doubt desk with IITian mentors. 12+ years. Book a free demo.",
+      "JEE Advanced preparation with multi-concept problem solving, double-paper mock tests, and faculty doubt support.",
+    about: { "@type": "Thing", name: "JEE Advanced" },
+    mentions: buildCourseSchema(JEE_COURSES[0]),
     breadcrumbs: [
       { name: "Home", path: "/" },
       {
-        name: "Best JEE Coaching in Patna",
+        name: "JEE Coaching in Patna: Programs, Fees & How to Choose",
         path: "/best-jee-coaching-in-patna",
       },
       {
         name: "JEE Advanced Coaching in Patna",
         path: "/jee-advanced-coaching-in-patna",
       },
-    ],
-    extraNodes: [
-      buildCourseSchema({
-        name: "JEE Advanced Coaching in Patna: Multi-Concept Mastery",
-        description:
-          "JEE Advanced coaching in Patna: multi-concept problem solving, Advanced-pattern mocks and 1-on-1 doubt desk with IITian mentors. 12+ years. Book a free demo.",
-        path: "/jee-advanced-coaching-in-patna",
-        educationalLevel: "JEE Advanced / IIT Aspirants",
-      }),
-      buildFaqSchema(JEE_ADV_FAQS),
     ],
   });
 

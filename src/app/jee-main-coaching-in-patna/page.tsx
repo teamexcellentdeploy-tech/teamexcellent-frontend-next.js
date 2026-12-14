@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import JeeMainCoachingView from "@/components/pages/JeeMainCoachingView";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import {
+  JEE_COURSES,
   buildCourseSchema,
-  buildFaqSchema,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
@@ -74,30 +74,21 @@ export const metadata: Metadata = buildPageMetadata({
 export default function Page() {
   const nodes = buildPageGraph({
     path: "/jee-main-coaching-in-patna",
-    title:
-      "JEE Main Coaching in Patna 2027 | CBT Mock Tests & PYQs | Team Excellent",
+    title: "JEE Main Coaching in Patna",
     description:
-      "JEE Main coaching in Patna with NTA CBT-pattern mock tests, PYQ practice and speed-accuracy training by IITian mentors. NIT/IIIT goal? Book a free demo.",
+      "JEE Main preparation with timed CBT mocks, previous-year questions, and speed and accuracy training.",
+    about: { "@type": "Thing", name: "JEE Main" },
+    mentions: buildCourseSchema(JEE_COURSES[0]),
     breadcrumbs: [
       { name: "Home", path: "/" },
       {
-        name: "Best JEE Coaching in Patna",
+        name: "JEE Coaching in Patna: Programs, Fees & How to Choose",
         path: "/best-jee-coaching-in-patna",
       },
       {
         name: "JEE Main Coaching in Patna",
         path: "/jee-main-coaching-in-patna",
       },
-    ],
-    extraNodes: [
-      buildCourseSchema({
-        name: "JEE Main Coaching in Patna: NTA CBT Pattern & PYQ Training",
-        description:
-          "JEE Main coaching in Patna with NTA CBT-pattern mock tests, PYQ practice and speed-accuracy training by IITian mentors. NIT/IIIT goal? Book a free demo.",
-        path: "/jee-main-coaching-in-patna",
-        educationalLevel: "Class 11, Class 12 & JEE Main Dropper",
-      }),
-      buildFaqSchema(JEE_MAIN_FAQS),
     ],
   });
 

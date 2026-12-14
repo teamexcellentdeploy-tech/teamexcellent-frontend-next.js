@@ -3,38 +3,42 @@ import NeetView from "@/components/pages/NeetView";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import { BEST_NEET_FAQS } from "@/lib/neetFaqs";
 import {
-  buildCourseSchema,
-  buildFaqSchema,
+  NEET_COURSES,
+  SITE_URL,
+  buildCourseListNode,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Best NEET Coaching in Patna | Top Medical Institute - Team Excellent",
-  description: "Looking for the best NEET coaching in Patna? Team Excellent Career Institute offers top NEET UG medical entrance coaching with doctor faculty, NCERT mastery, proven AIIMS/PMCH selections, small batches & scholarship.",
+  title: "Best NEET Coaching in Patna 2027 | Team Excellent",
+  description:
+    "Top NEET-UG coaching in Patna with doctor faculty, NCERT mastery, 35–45 student batches, OMR mocks & up to 100% T-MAT scholarship. Book a free demo.",
   keywords: "best neet coaching in patna, best coaching for neet in patna, neet coaching in patna, best institute for neet in patna, top neet coaching in bihar, neet medical coaching patna, patna neet coaching fees, neet preparation institute in patna, Team Excellent Patna, medical entrance coaching Patna",
   path: "/best-neet-coaching-in-patna",
 });
 
 export default function Page() {
+  const title = "NEET Coaching in Patna";
+  const description =
+    "Overview of NEET UG coaching options in Patna for Class 11, Class 12, and dropper students.";
+
   const nodes = buildPageGraph({
     path: "/best-neet-coaching-in-patna",
-    title: "Best NEET Coaching in Patna | Top Medical Institute - Team Excellent",
-    description:
-      "Looking for the best NEET coaching in Patna? Team Excellent Career Institute offers top NEET UG medical entrance coaching with doctor faculty, NCERT mastery, proven AIIMS/PMCH selections, small batches & scholarship.",
+    title,
+    description,
+    webPageType: "CollectionPage",
+    mainEntity: { "@id": `${SITE_URL}/best-neet-coaching-in-patna#list` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "Best NEET Coaching in Patna", path: "/best-neet-coaching-in-patna" },
+      { name: title, path: "/best-neet-coaching-in-patna" },
     ],
     extraNodes: [
-      buildCourseSchema({
-        name: "NEET UG Coaching Program",
-        description:
-          "Looking for the best NEET coaching in Patna? Team Excellent Career Institute offers top NEET UG medical entrance coaching with doctor faculty, NCERT mastery, proven AIIMS/PMCH selections, small batches & scholarship.",
+      buildCourseListNode({
         path: "/best-neet-coaching-in-patna",
-        educationalLevel: "Class 11, Class 12 & NEET Dropper",
+        name: title,
+        courses: NEET_COURSES,
       }),
-      buildFaqSchema(BEST_NEET_FAQS),
     ],
   });
 

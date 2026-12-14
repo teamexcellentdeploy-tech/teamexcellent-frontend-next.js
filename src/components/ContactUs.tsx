@@ -23,25 +23,8 @@ import {
 import toast from "react-hot-toast";
 import { submitEnrollment } from "@/lib/enrollmentApi";
 import RotatingText from "@/components/RotatingText";
-
-const CAMPUS_FAQS = [
-  {
-    q: "What are the counseling hours at the Saketpuri, Patna center?",
-    a: "Our admission desk is open Monday to Saturday from 8:00 AM to 8:00 PM. Walk-in counseling is available without prior appointment.",
-  },
-  {
-    q: "Can students attend a free demo class before taking admission?",
-    a: "Yes. Students can attend up to 2 demo classes in Physics, Chemistry, Biology, or Mathematics and review printed DPP sheets before enrolling.",
-  },
-  {
-    q: "Are hostel and mess facilities available near Bajar Samiti?",
-    a: "Yes. Separate boys and girls hostels, PGs, and quiet reading libraries are located within a 5-minute walk of our Saketpuri campus.",
-  },
-  {
-    q: "How do I register for the T-MAT Scholarship Test?",
-    a: "You can register online on the Scholarship page or fill out the callback form here to book your offline T-MAT test slot in Patna.",
-  },
-];
+import FaqSchema from "@/components/seo/FaqSchema";
+import { CAMPUS_FAQS } from "@/lib/extraFaqs";
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -640,6 +623,7 @@ export default function ContactUs() {
           </div>
         </div>
       </div>
+      <FaqSchema faqs={CAMPUS_FAQS} title="Quick Campus FAQs" />
     </section>
   );
 }

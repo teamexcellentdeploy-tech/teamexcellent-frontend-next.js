@@ -134,6 +134,11 @@ export default function Navbar() {
       desc: "AIIMS & Government Medical College rankers",
     },
     {
+      to: "/success-stories",
+      title: "Success Stories",
+      desc: "Student journeys & IIT/NEET selections",
+    },
+    {
       to: "/scholarship",
       title: "T-MAT Scholarship",
       desc: "Up to 100% fee waiver entrance test",

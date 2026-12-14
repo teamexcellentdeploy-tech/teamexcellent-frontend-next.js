@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import JeeView from "@/components/pages/JeeView";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import {
-  buildCourseSchema,
-  buildFaqSchema,
+  JEE_COURSES,
+  SITE_URL,
+  buildCourseListNode,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
@@ -69,36 +70,35 @@ const JEE_PAGE_FAQS = [
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Best JEE Coaching in Patna 2027 | Team Excellent Career Institute",
+  title: "Best JEE Coaching in Patna 2027 | Team Excellent",
   description:
-    "Best JEE coaching in Patna? Compare Class 11, 12 & dropper programs, fees, IITian faculty and how to choose. Team Excellent offers a free demo class.",
+    "Compare Class 11, 12 & JEE dropper programs in Patna, IITian faculty, batch sizes, fees, and T-MAT scholarships up to 100%. Book a free demo.",
   keywords:
     "best JEE coaching in Patna, JEE coaching in Patna 2027, IIT JEE coaching Patna, Class 11 JEE coaching Patna, Class 12 JEE coaching Patna, JEE dropper batch Patna, Team Excellent Patna",
   path: "/best-jee-coaching-in-patna",
 });
 
 export default function Page() {
+  const title = "JEE Coaching in Patna: Programs, Fees & How to Choose";
+  const description =
+    "Overview of Class 11, Class 12, and dropper JEE programs, with fee and scholarship information.";
+
   const nodes = buildPageGraph({
     path: "/best-jee-coaching-in-patna",
-    title: "Best JEE Coaching in Patna 2027 | Team Excellent Career Institute",
-    description:
-      "Best JEE coaching in Patna? Compare Class 11, 12 & dropper programs, fees, IITian faculty and how to choose. Team Excellent offers a free demo class.",
+    title,
+    description,
+    webPageType: "CollectionPage",
+    mainEntity: { "@id": `${SITE_URL}/best-jee-coaching-in-patna#list` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      {
-        name: "Best JEE Coaching in Patna",
-        path: "/best-jee-coaching-in-patna",
-      },
+      { name: title, path: "/best-jee-coaching-in-patna" },
     ],
     extraNodes: [
-      buildCourseSchema({
-        name: "Best JEE Coaching in Patna: Programs, Fees & How to Choose",
-        description:
-          "Best JEE coaching in Patna? Compare Class 11, 12 & dropper programs, fees, IITian faculty and how to choose. Team Excellent offers a free demo class.",
+      buildCourseListNode({
         path: "/best-jee-coaching-in-patna",
-        educationalLevel: "Class 11, Class 12 & JEE Dropper",
+        name: title,
+        courses: JEE_COURSES,
       }),
-      buildFaqSchema(JEE_PAGE_FAQS),
     ],
   });
 

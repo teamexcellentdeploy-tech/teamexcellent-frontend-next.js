@@ -1,5 +1,6 @@
 import React from "react";
 import { ChevronDown } from "lucide-react";
+import FaqSchema from "@/components/seo/FaqSchema";
 
 export interface FaqItem {
   question: string;
@@ -10,16 +11,19 @@ export default function FAQSection({
   faqs,
   title = "Frequently Asked Questions",
   id = "faqs",
+  withSchema = true,
 }: {
   faqs: FaqItem[];
   title?: string;
   id?: string;
+  withSchema?: boolean;
 }) {
   return (
     <section
       id={id}
       className="w-full bg-white py-20 px-6 border-b border-zinc-200 scroll-mt-24"
     >
+      {withSchema && <FaqSchema faqs={faqs} title={title} />}
       <div className="max-w-3xl mx-auto">
         <div className="mb-10">
           <span className="text-xs font-semibold uppercase tracking-widest text-zinc-600">

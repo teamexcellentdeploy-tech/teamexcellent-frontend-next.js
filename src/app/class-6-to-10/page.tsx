@@ -3,8 +3,9 @@ import Class6to10View from "@/components/pages/Class6to10View";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import { CLASS_6_TO_10_FAQS } from "@/lib/extraFaqs";
 import {
-  buildCourseSchema,
-  buildFaqSchema,
+  FOUNDATION_COURSES,
+  SITE_URL,
+  buildCourseListNode,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
@@ -17,24 +18,26 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function Page() {
+  const title = "Foundation Courses for Classes 6–10";
+  const description =
+    "Class-wise classroom foundation courses for school subjects and competitive exam preparation.";
+
   const nodes = buildPageGraph({
     path: "/class-6-to-10",
-    title: "Foundation Courses (Class 6–10) | Team Excellent Institute",
-    description:
-      "Team Excellent offers foundation courses for Class 6 to 10 students, focusing on building strong concepts in Math, Science, and logical reasoning to prepare for JEE, NEET, and Olympiads.",
+    title,
+    description,
+    webPageType: "CollectionPage",
+    mainEntity: { "@id": `${SITE_URL}/class-6-to-10#list` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "Foundation Courses (Class 6-10)", path: "/class-6-to-10" },
+      { name: title, path: "/class-6-to-10" },
     ],
     extraNodes: [
-      buildCourseSchema({
-        name: "Class 6-10 Foundation Program",
-        description:
-          "Team Excellent offers foundation courses for Class 6 to 10 students, focusing on building strong concepts in Math, Science, and logical reasoning to prepare for JEE, NEET, and Olympiads.",
+      buildCourseListNode({
         path: "/class-6-to-10",
-        educationalLevel: "Class 6 to Class 10",
+        name: title,
+        courses: FOUNDATION_COURSES,
       }),
-      buildFaqSchema(CLASS_6_TO_10_FAQS),
     ],
   });
 

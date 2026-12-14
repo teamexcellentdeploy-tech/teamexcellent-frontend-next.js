@@ -68,45 +68,63 @@ export default async function BlogDetailPage({
       : `${SITE_URL}${blog.featuredImage.startsWith("/") ? "" : "/"}${blog.featuredImage}`
     : `${SITE_URL}/logo192.png`;
 
+  const pageUrl = `${SITE_URL}/blogs/${permalink}`;
+  const isAlbertNewwel =
+    !blog?.authorName ||
+    blog.authorName.trim().toLowerCase() === "albert newwel";
+
   const articleSchema: Record<string, unknown> | null = blog
     ? {
         "@type": "BlogPosting",
-        "@id": `${SITE_URL}/blogs/${permalink}#article`,
+        "@id": `${pageUrl}#article`,
+        url: pageUrl,
         headline: blog.title,
         description: blog.seoDescription || blog.excerpt || blog.title,
-        image: normalizedImage,
+        inLanguage: "en-IN",
         datePublished: blog.datePosted,
         dateModified: blog.updatedAt || blog.datePosted,
-        author: blog.authorName
-          ? {
-              "@type": "Person",
-              name: blog.authorName,
-            }
-          : {
-              "@id": `${SITE_URL}/#organization`,
-            },
+        image: normalizedImage,
+        author: isAlbertNewwel
+          ? { "@id": `${SITE_URL}/#albert-newwel` }
+          : { "@type": "Person", name: blog.authorName },
         publisher: {
           "@id": `${SITE_URL}/#organization`,
         },
+        isPartOf: {
+          "@id": `${SITE_URL}/blogs#blog`,
+        },
         mainEntityOfPage: {
-          "@id": `${SITE_URL}/blogs/${permalink}#webpage`,
+          "@id": `${pageUrl}#webpage`,
         },
       }
     : null;
 
+  const extraNodes: Array<Record<string, unknown>> = [];
+  if (articleSchema) {
+    extraNodes.push(articleSchema);
+    if (isAlbertNewwel) {
+      extraNodes.push({
+        "@type": "Person",
+        "@id": `${SITE_URL}/#albert-newwel`,
+        name: "Albert Newwel",
+      });
+    }
+  }
+
   const nodes = buildPageGraph({
     path: `/blogs/${permalink}`,
-    title: blog?.seoTitle || `${blog?.title || "Article"} | Team Excellent`,
+    title: blog?.title || "Article",
     description:
       blog?.seoDescription ||
       blog?.excerpt ||
       "Read expert JEE and NEET preparation articles from Team Excellent Career Institute.",
+    ...(articleSchema ? { mainEntity: { "@id": `${pageUrl}#article` } } : {}),
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "Blogs", path: "/blogs" },
+      { name: "Insights & Study Guides", path: "/blogs" },
       { name: blog?.title || "Article", path: `/blogs/${permalink}` },
     ],
-    extraNodes: articleSchema ? [articleSchema] : [],
+    extraNodes,
   });
 
   return (

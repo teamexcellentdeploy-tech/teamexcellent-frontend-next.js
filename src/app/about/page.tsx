@@ -6,7 +6,6 @@ import Footer from "@/components/Footer";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import {
   SITE_URL,
-  buildFaqSchema,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
@@ -22,41 +21,17 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function AboutPage() {
-  const directorSchema = {
-    "@type": "Person",
-    "@id": `${SITE_URL}/#albert-newwel`,
-    name: "Albert Newwel",
-    jobTitle: "Director & Senior Physics Mentor",
-    knowsAbout: [
-      "IIT-JEE Physics",
-      "JEE Main & Advanced",
-      "NEET-UG Physics",
-    ],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "IIT (BHU) Varanasi",
-    },
-    worksFor: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-  };
-
-  const faqNode = buildFaqSchema(
-    ABOUT_FAQS.map((item) => ({ question: item.q, answer: item.a }))
-  );
-
   const nodes = buildPageGraph({
     path: "/about",
-    title:
-      "About Team Excellent Career Institute | Best JEE & NEET Coaching in Patna",
+    title: "About Team Excellent Career Institute",
     description:
-      "Learn about Team Excellent Career Institute in Patna, led by IITian & medical faculty. Discover our mission, vision, 4 academic pillars, and 12+ years of JEE, NEET & Foundation results.",
+      "About the institute and its classroom coaching in Patna for JEE Main and Advanced, NEET UG, and Classes 6–10.",
     webPageType: "AboutPage",
+    mainEntity: { "@id": `${SITE_URL}/#organization` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "About Us", path: "/about" },
+      { name: "About Team Excellent Career Institute", path: "/about" },
     ],
-    extraNodes: [directorSchema, faqNode],
   });
 
   return (

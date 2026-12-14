@@ -1,6 +1,7 @@
 import Link from "next/link";
 import InlineEnquirySection from "@/components/InlineEnquirySection";
 import InPageJumpLinks from "@/components/InPageJumpLinks";
+import FaqSchema from "@/components/seo/FaqSchema";
 import {
   CheckCircle2,
   ArrowRight,
@@ -316,6 +317,10 @@ export default function CompareCoachingView() {
           <h2 className="text-2xl sm:text-3xl font-bold text-[#1E1B4B] mb-8">
             Frequently Asked Questions on Comparing Coaching in Patna
           </h2>
+          <FaqSchema
+            faqs={COMPARE_FAQS}
+            title="Frequently Asked Questions on Comparing Coaching in Patna"
+          />
           <div className="space-y-3">
             {COMPARE_FAQS.map((faq) => (
               <details

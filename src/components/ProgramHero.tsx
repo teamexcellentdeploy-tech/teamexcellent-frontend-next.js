@@ -3,6 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+import ProgramAnswerSummary from "./seo/ProgramAnswerSummary";
+import { PROGRAM_ANSWER_SUMMARIES } from "@/lib/programAnswers";
 import {
   ArrowRight,
   Atom,
@@ -44,6 +47,8 @@ export default function ProgramHero({
   enrollCourse = "",
 }: ProgramHeroProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const pathname = usePathname() || "";
+  const answerSummary = PROGRAM_ANSWER_SUMMARIES[pathname];
 
   const resolvedKeywords = React.useMemo(() => {
     if (rotatingKeywords && rotatingKeywords.length > 0) {
@@ -132,7 +137,8 @@ export default function ProgramHero({
   ];
 
   return (
-    <section className="w-full bg-gradient-to-br from-[#FFFDF7] via-[#FBF9FE] to-[#F2F5FC] pt-32 lg:pt-36 pb-10 border-b border-zinc-200">
+    <>
+      <section className="w-full bg-gradient-to-br from-[#FFFDF7] via-[#FBF9FE] to-[#F2F5FC] pt-32 lg:pt-36 pb-10 border-b border-zinc-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column */}
@@ -251,5 +257,7 @@ export default function ProgramHero({
         />
       )}
     </section>
+    {answerSummary && <ProgramAnswerSummary {...answerSummary} />}
+    </>
   );
 }

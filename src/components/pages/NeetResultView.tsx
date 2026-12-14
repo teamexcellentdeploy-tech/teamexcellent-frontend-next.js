@@ -7,6 +7,7 @@ import ProgramHero from "@/components/ProgramHero";
 import StudentShowcaseSection from "@/components/StudentShowcaseSection";
 import ExploreLinks from "@/components/ExploreLinks";
 import FAQSection from "@/components/FAQSection";
+import { NEET_RESULT_FAQS } from "@/lib/extraFaqs";
 import { Search, ChevronRight, Award, Download, Users, Star } from "lucide-react";
 
 export default function NeetResult() {
@@ -87,23 +88,7 @@ export default function NeetResult() {
     },
   ];
 
-  const resultFaqs = [
-    {
-      question: "How can I verify Team Excellent's NEET results?",
-      answer:
-        "All results published by Team Excellent Career Institute are supported by official NTA roll numbers, scorecards, and admission allotment letters for AIIMS, PMCH, NMCH, IGIMS, and other medical colleges. Parents and students can verify these credentials at our Saketpuri center.",
-    },
-    {
-      question: "What medical colleges have Team Excellent students joined?",
-      answer:
-        "Our students have secured MBBS seats in premier government institutions including AIIMS Patna, PMCH Patna, NMCH Patna, IGIMS, DMCH Darbhanga, JLNMC Bhagalpur, and other national medical colleges.",
-    },
-    {
-      question: "What was the highest score achieved by Team Excellent students in NEET 2025?",
-      answer:
-        "In NEET 2025, our top student achieved 685/720 with a 99.87 percentile, securing an All India Rank of 482.",
-    },
-  ];
+  const resultFaqs = NEET_RESULT_FAQS;
 
   const filteredUpdates = updates.filter((update) =>
     update.title.toLowerCase().includes(searchTerm.toLowerCase())

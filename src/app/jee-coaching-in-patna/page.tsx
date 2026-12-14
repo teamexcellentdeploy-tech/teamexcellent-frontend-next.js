@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import JeeClass12View from "@/components/pages/JeeClass12View";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
 import {
-  buildCourseSchema,
-  buildFaqSchema,
+  JEE_COURSES,
+  SITE_URL,
+  buildCourseListNode,
   buildPageGraph,
   buildPageMetadata,
 } from "@/lib/seo";
@@ -68,33 +69,35 @@ const JEE_COACHING_FAQS = [
 ];
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "JEE Coaching in Patna 2027 | Class 11, 12 & Dropper | Team Excellent",
+  title: "JEE Coaching in Patna (11, 12 & Dropper) | Team Excellent",
   description:
-    "JEE coaching in Patna for Class 11, 12 & droppers. IITian mentors, batches of about 40, weekly CBT tests, daily doubt desk, T-MAT scholarship up to 100%.",
+    "JEE Main & Advanced classroom coaching in Patna for Class 11, 12 & droppers. IITian mentors, batches of ~40, weekly CBT mocks & daily doubt desk.",
   keywords:
     "JEE coaching in Patna, JEE coaching for Class 11 12 and dropper Patna, IIT JEE Main and Advanced classes Patna, Team Excellent Career Institute",
   path: "/jee-coaching-in-patna",
 });
 
 export default function Page() {
+  const title = "JEE Coaching in Patna: Class 11, 12 & Dropper";
+  const description =
+    "Classroom preparation options for JEE Main and Advanced for Class 11, Class 12, and dropper students.";
+
   const nodes = buildPageGraph({
     path: "/jee-coaching-in-patna",
-    title: "JEE Coaching in Patna 2027 | Class 11, 12 & Dropper | Team Excellent",
-    description:
-      "JEE coaching in Patna for Class 11, 12 & droppers. IITian mentors, batches of about 40, weekly CBT tests, daily doubt desk, T-MAT scholarship up to 100%.",
+    title,
+    description,
+    webPageType: "CollectionPage",
+    mainEntity: { "@id": `${SITE_URL}/jee-coaching-in-patna#list` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "JEE Coaching in Patna", path: "/jee-coaching-in-patna" },
+      { name: title, path: "/jee-coaching-in-patna" },
     ],
     extraNodes: [
-      buildCourseSchema({
-        name: "JEE Coaching in Patna: Class 11, Class 12 & Dropper Programs",
-        description:
-          "JEE coaching in Patna for Class 11, 12 & droppers. IITian mentors, batches of about 40, weekly CBT tests, daily doubt desk, T-MAT scholarship up to 100%.",
+      buildCourseListNode({
         path: "/jee-coaching-in-patna",
-        educationalLevel: "Class 11, Class 12 & Dropper",
+        name: title,
+        courses: JEE_COURSES,
       }),
-      buildFaqSchema(JEE_COACHING_FAQS),
     ],
   });
 

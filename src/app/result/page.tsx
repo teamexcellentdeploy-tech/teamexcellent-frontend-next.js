@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import ResultView from "@/components/pages/ResultView";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
-import { JEE_ACHIEVERS, NEET_ACHIEVERS } from "@/lib/toppersData";
-import { buildPageGraph, buildPageMetadata } from "@/lib/seo";
+import { SITE_URL, buildPageGraph, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Examination Results | Team Excellent Career Institute",
@@ -12,26 +11,48 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function Page() {
-  const allToppers = [...JEE_ACHIEVERS, ...NEET_ACHIEVERS];
+  const title = "Examination Results & Classroom Achievers";
+  const description =
+    "Institute results and classroom achievers for IIT-JEE and NEET UG.";
+
   const itemListNode = {
     "@type": "ItemList",
-    name: "Team Excellent IIT-JEE & NEET-UG Achievers",
-    numberOfItems: allToppers.length,
-    itemListElement: allToppers.map((student, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      name: `${student.name} — ${student.college} (${student.exam})`,
-    })),
+    "@id": `${SITE_URL}/result#list`,
+    name: title,
+    numberOfItems: 2,
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        item: {
+          "@type": "WebPage",
+          "@id": `${SITE_URL}/result/jee#webpage`,
+          name: "IIT-JEE Results & Top Rankers",
+          url: `${SITE_URL}/result/jee`,
+        },
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        item: {
+          "@type": "WebPage",
+          "@id": `${SITE_URL}/result/neet#webpage`,
+          name: "NEET UG Results & Medical Rankers",
+          url: `${SITE_URL}/result/neet`,
+        },
+      },
+    ],
   };
 
   const nodes = buildPageGraph({
     path: "/result",
-    title: "Examination Results | Team Excellent Career Institute",
-    description:
-      "Check your competitive exam results, mock tests, and performance reports at Team Excellent Career Institute Patna.",
+    title,
+    description,
+    webPageType: "CollectionPage",
+    mainEntity: { "@id": `${SITE_URL}/result#list` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "Results & Achievers", path: "/result" },
+      { name: title, path: "/result" },
     ],
     extraNodes: [itemListNode],
   });

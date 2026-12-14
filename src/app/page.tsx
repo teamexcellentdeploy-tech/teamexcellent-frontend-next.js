@@ -10,7 +10,9 @@ import WhyChooseSection from "@/components/WhyChooseSection";
 import AdmissionRoadmap from "@/components/AdmissionRoadmap";
 import Features from "@/components/Features";
 import SchemaMarkup from "@/components/seo/SchemaMarkup";
+import JsonLd from "@/components/seo/JsonLd";
 import {
+  SITE_URL,
   buildFaqSchema,
   buildPageGraph,
   buildPageMetadata,
@@ -109,16 +111,16 @@ export default async function HomePage() {
 
   const nodes = buildPageGraph({
     path: "/",
-    title: "IIT-JEE & NEET Coaching in Patna | Team Excellent Career Institute",
+    title: "IIT-JEE & NEET Coaching in Patna",
     description:
-      "Looking for the best IIT-JEE & NEET coaching in Patna? Team Excellent Career Institute turns Bihar's talent into doctors and engineers with expert mentoring and smart classes. Enroll for Class 6-10 foundations, JEE, and NEET success.",
-    breadcrumbs: [{ name: "Home", path: "/" }],
-    extraNodes: [buildFaqSchema(homepageFaqs)],
+      "IIT-JEE, NEET UG, and Class 6–10 Foundation classroom coaching in Saketpuri, Patna.",
+    mainEntity: { "@id": `${SITE_URL}/#organization` },
   });
 
   return (
     <>
       <SchemaMarkup nodes={nodes} />
+      <JsonLd data={buildFaqSchema(homepageFaqs)} />
 
       <Navbar />
       <main id="main-content">
@@ -164,7 +166,7 @@ export default async function HomePage() {
           <InlineEnquirySection />
         </div>
         <div className="cv-auto">
-          <FAQSection faqs={homepageFaqs} />
+          <FAQSection faqs={homepageFaqs} withSchema={false} />
         </div>
         <div className="cv-auto">
           <ExploreLinks />

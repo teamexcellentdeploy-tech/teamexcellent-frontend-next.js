@@ -18,6 +18,7 @@ import TrustedSection from "@/components/TrustedSection";
 import Testimonials from "@/components/Testimonials";
 import ExploreLinks from "@/components/ExploreLinks";
 import StudyMaterialSection from "@/components/StudyMaterialSection";
+import FaqSchema from "@/components/seo/FaqSchema";
 
 export default function NeetClass11() {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -734,6 +735,7 @@ export default function NeetClass11() {
               <h2 id="faqs" className="scroll-mt-24 text-3xl sm:text-4xl font-extrabold text-[#1E1B4B]">
                 Frequently Asked Questions
               </h2>
+              <FaqSchema faqs={faqs} title="Frequently Asked Questions" />
               <div className="w-16 h-1 bg-[#b72e2f] mx-auto mt-3 rounded-full" />
             </div>
 
@@ -768,7 +770,7 @@ export default function NeetClass11() {
         {/* Internal links segment */}
         <section className="w-full py-12 px-4 bg-slate-50 border-t border-slate-100">
           <div className="max-w-4xl mx-auto text-center">
-            <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Related Medical Resources</h4>
+            <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Related Medical Resources</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {seoClusters.map((cluster, idx) => (
                 <Link 

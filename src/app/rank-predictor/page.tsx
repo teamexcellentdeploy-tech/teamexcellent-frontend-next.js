@@ -5,6 +5,7 @@ import {
   SITE_URL,
   buildPageGraph,
   buildPageMetadata,
+  buildWebAppNode,
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -18,34 +19,26 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function RankPredictorPage() {
-  const webAppSchema = {
-    "@type": "WebApplication",
-    "@id": `${SITE_URL}/rank-predictor#app`,
-    name: "Team Excellent JEE & NEET Rank Predictor",
-    url: `${SITE_URL}/rank-predictor`,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "All",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "INR",
-    },
-    publisher: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-  };
+  const name = "JEE & NEET Rank Predictor";
+  const description =
+    "Estimate an All India Rank using expected marks or a percentile.";
 
   const nodes = buildPageGraph({
     path: "/rank-predictor",
-    title:
-      "JEE & NEET Rank Predictor 2026 | Calculate Marks vs Rank - Team Excellent",
-    description:
-      "Estimate your JEE Main percentile, JEE Advanced rank, or NEET UG All India Rank using Team Excellent's free Rank Predictor tool.",
+    title: name,
+    description,
+    mainEntity: { "@id": `${SITE_URL}/rank-predictor#application` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "Rank Predictor", path: "/rank-predictor" },
+      { name, path: "/rank-predictor" },
     ],
-    extraNodes: [webAppSchema],
+    extraNodes: [
+      buildWebAppNode({
+        path: "/rank-predictor",
+        name,
+        description,
+      }),
+    ],
   });
 
   return (

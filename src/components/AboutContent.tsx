@@ -13,6 +13,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import RotatingText from "@/components/RotatingText";
+import FaqSchema from "@/components/seo/FaqSchema";
 import InPageJumpLinks from "@/components/InPageJumpLinks";
 import InlineEnquirySection from "@/components/InlineEnquirySection";
 import about1 from "@/assets/About_1.webp";
@@ -495,6 +496,10 @@ export default function AboutContent() {
             <h2 id="faqs" className="text-xl font-bold text-[#1E1B4B] mb-4 scroll-mt-24">
               Common Questions About Team Excellent
             </h2>
+            <FaqSchema
+              faqs={ABOUT_FAQS}
+              title="Common Questions About Team Excellent"
+            />
             <div className="divide-y divide-zinc-200">
               {ABOUT_FAQS.map((item) => (
                 <details

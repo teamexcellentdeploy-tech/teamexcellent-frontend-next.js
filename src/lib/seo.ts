@@ -6,28 +6,13 @@ export const ORGANIZATION_NODE: Record<string, unknown> = {
   "@type": "EducationalOrganization",
   "@id": `${SITE_URL}/#organization`,
   name: "Team Excellent Career Institute",
-  alternateName: "Team Excellent Coaching Institute Patna",
-  foundingDate: "2014",
-  founder: {
-    "@type": "Person",
-    "@id": `${SITE_URL}/#albert-newwel`,
-    name: "Albert Newwel",
-    jobTitle: "Founder & Director",
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Indian Institute of Technology (BHU) Varanasi",
-    },
-  },
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   logo: {
     "@type": "ImageObject",
     url: `${SITE_URL}/logo192.png`,
   },
-  image: `${SITE_URL}/logo192.png`,
   description:
-    "Team Excellent Career Institute is a coaching institute in Patna, Bihar, offering IIT-JEE Main & Advanced, NEET UG, Class 6-10 Foundation, and JEE/NEET Dropper batches.",
-  telephone: "+91-9942000371",
-  email: "teamexcellentpatna@gmail.com",
+    "Classroom coaching in Patna for IIT-JEE Main and Advanced, NEET UG, and Classes 6–10 Foundation.",
   address: {
     "@type": "PostalAddress",
     streetAddress:
@@ -37,40 +22,16 @@ export const ORGANIZATION_NODE: Record<string, unknown> = {
     postalCode: "800016",
     addressCountry: "IN",
   },
-  areaServed: [
-    {
-      "@type": "City",
-      name: "Patna",
-      sameAs: "https://en.wikipedia.org/wiki/Patna",
-    },
-    {
-      "@type": "State",
-      name: "Bihar",
-      sameAs: "https://en.wikipedia.org/wiki/Bihar",
-    },
-  ],
+  telephone: ["+919942000371", "+919942000372"],
+  email: "teamexcellentpatna@gmail.com",
+  location: {
+    "@id": `${SITE_URL}/#localbusiness`,
+  },
   sameAs: [
-    "https://www.google.com/maps?cid=16308605353139354202",
     "https://www.facebook.com/share/1JTxznYnFg/",
     "https://www.instagram.com/team.excellent.patna",
     "https://www.linkedin.com/company/teamexcellentpatna",
     "https://www.youtube.com/@teamexcellentpatna",
-  ],
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      telephone: "+91-9942000371",
-      contactType: "admissions desk",
-      areaServed: "IN",
-      availableLanguage: ["English", "Hindi"],
-    },
-    {
-      "@type": "ContactPoint",
-      telephone: "+91-9942000372",
-      contactType: "customer support",
-      areaServed: "IN",
-      availableLanguage: ["English", "Hindi"],
-    },
   ],
 };
 
@@ -78,15 +39,8 @@ export const LOCAL_BUSINESS_NODE: Record<string, unknown> = {
   "@type": "LocalBusiness",
   "@id": `${SITE_URL}/#localbusiness`,
   name: "Team Excellent Career Institute",
-  url: SITE_URL,
+  url: `${SITE_URL}/contact`,
   image: `${SITE_URL}/logo192.png`,
-  telephone: "+91-9942000371",
-  email: "teamexcellentpatna@gmail.com",
-  priceRange: "₹₹",
-  hasMap: "https://www.google.com/maps?cid=16308605353139354202",
-  parentOrganization: {
-    "@id": `${SITE_URL}/#organization`,
-  },
   address: {
     "@type": "PostalAddress",
     streetAddress:
@@ -96,54 +50,57 @@ export const LOCAL_BUSINESS_NODE: Record<string, unknown> = {
     postalCode: "800016",
     addressCountry: "IN",
   },
+  telephone: ["+919942000371", "+919942000372"],
+  email: "teamexcellentpatna@gmail.com",
+  parentOrganization: {
+    "@id": `${SITE_URL}/#organization`,
+  },
+  hasMap: "https://www.google.com/maps?cid=16308605353139354202",
   geo: {
     "@type": "GeoCoordinates",
     latitude: 25.603192,
     longitude: 85.174559,
   },
-  areaServed: [
-    { "@type": "City", name: "Patna" },
-    { "@type": "Place", name: "Saketpuri, Patna" },
-    { "@type": "Place", name: "Bajar Samiti, Patna" },
-    { "@type": "Place", name: "Kankarbagh, Patna" },
-    { "@type": "Place", name: "Rajendra Nagar, Patna" },
-    { "@type": "Place", name: "Boring Road, Patna" },
-    { "@type": "State", name: "Bihar" },
-  ],
-  openingHours: "Mo-Sa 08:00-20:00",
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-      ],
-      opens: "08:00",
-      closes: "20:00",
-    },
-  ],
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: [
+      "https://schema.org/Monday",
+      "https://schema.org/Tuesday",
+      "https://schema.org/Wednesday",
+      "https://schema.org/Thursday",
+      "https://schema.org/Friday",
+      "https://schema.org/Saturday",
+    ],
+    opens: "08:00",
+    closes: "20:00",
+  },
 };
 
 export const WEBSITE_NODE: Record<string, unknown> = {
   "@type": "WebSite",
   "@id": `${SITE_URL}/#website`,
   name: "Team Excellent Career Institute",
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   inLanguage: "en-IN",
   publisher: {
     "@id": `${SITE_URL}/#organization`,
   },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: `${SITE_URL}/blogs?q={search_term_string}`,
-    },
-    "query-input": "required name=search_term_string",
+};
+
+export const ACADEMIC_COUNSELLING_SERVICE_NODE: Record<string, unknown> = {
+  "@type": "Service",
+  "@id": `${SITE_URL}/contact#academic-counselling`,
+  name: "Academic Counselling",
+  serviceType: "Coaching admissions counselling",
+  description:
+    "Talk with the Patna academic counsellors about coaching batches, admissions, and campus visits.",
+  url: `${SITE_URL}/contact`,
+  provider: {
+    "@id": `${SITE_URL}/#organization`,
+  },
+  areaServed: {
+    "@type": "City",
+    name: "Patna",
   },
 };
 
@@ -242,63 +199,207 @@ export function buildFaqSchema(
   };
 }
 
-export function buildCourseSchema({
-  name,
-  description,
-  path,
-  educationalLevel,
-  schedule,
-  aggregateRating,
-}: {
+export interface CourseInput {
+  id?: string;
   name: string;
   description: string;
   path: string;
   educationalLevel?: string;
+  teaches?: string[];
   schedule?: string;
   aggregateRating?: { ratingValue: number; reviewCount: number };
-}) {
+}
+
+export function buildCourseSchema({
+  id,
+  name,
+  description,
+  path,
+  educationalLevel,
+  teaches,
+}: CourseInput) {
   const pageUrl = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
   return {
-    "@context": "https://schema.org",
     "@type": "Course",
-    "@id": `${pageUrl}#course`,
+    "@id": id || `${pageUrl}#course`,
+    url: pageUrl,
     name,
     description,
-    url: pageUrl,
-    courseMode: "onsite",
-    inLanguage: ["en", "hi"],
     ...(educationalLevel ? { educationalLevel } : {}),
+    ...(teaches && teaches.length > 0 ? { teaches } : {}),
     provider: {
       "@id": `${SITE_URL}/#organization`,
     },
-    hasCourseInstance: {
-      "@type": "CourseInstance",
-      courseMode: "onsite",
-      location: {
-        "@id": `${SITE_URL}/#localbusiness`,
-      },
-      ...(schedule
-        ? {
-            courseSchedule: {
-              "@type": "Schedule",
-              repeatFrequency: schedule,
-            },
-          }
-        : {}),
-    },
-    ...(aggregateRating && aggregateRating.reviewCount > 0
-      ? {
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: aggregateRating.ratingValue,
-            reviewCount: aggregateRating.reviewCount,
-            bestRating: 5,
-            worstRating: 1,
-          },
-        }
-      : {}),
   };
 }
+
+export function buildCourseListNode({
+  path,
+  name,
+  courses,
+}: {
+  path: string;
+  name: string;
+  courses: CourseInput[];
+}): Record<string, unknown> {
+  const pageUrl = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
+  return {
+    "@type": "ItemList",
+    "@id": `${pageUrl}#list`,
+    name,
+    numberOfItems: courses.length,
+    itemListElement: courses.map((course, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: buildCourseSchema(course),
+    })),
+  };
+}
+
+export function buildWebAppNode({
+  path,
+  name,
+  description,
+}: {
+  path: string;
+  name: string;
+  description: string;
+}): Record<string, unknown> {
+  const pageUrl = `${SITE_URL}${path}`;
+  return {
+    "@type": "WebApplication",
+    "@id": `${pageUrl}#application`,
+    name,
+    url: pageUrl,
+    description,
+    applicationCategory: "EducationalApplication",
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    inLanguage: "en-IN",
+  };
+}
+
+export const JEE_COURSES: CourseInput[] = [
+  {
+    id: `${SITE_URL}/iit-jee-coaching-in-patna#course`,
+    path: "/iit-jee-coaching-in-patna",
+    name: "IIT-JEE Complete Program",
+    description:
+      "Two-year classroom program starting in Class 11 that covers JEE Main and Advanced.",
+    educationalLevel: "Class 11 entry",
+    teaches: ["JEE Main", "JEE Advanced"],
+  },
+  {
+    id: `${SITE_URL}/jee-coaching-in-patna#class-12-course`,
+    path: "/jee-coaching-in-patna",
+    name: "JEE Class 12 Program",
+    description:
+      "One-year preparation for Class 12 board exams, JEE Main and JEE Advanced.",
+    educationalLevel: "Class 12",
+    teaches: ["Class 12 board preparation", "JEE Main", "JEE Advanced"],
+  },
+  {
+    id: `${SITE_URL}/jee-dropper-coaching-in-patna#course`,
+    path: "/jee-dropper-coaching-in-patna",
+    name: "JEE Dropper Coaching",
+    description:
+      "One-year JEE Main and Advanced preparation for Class 12 graduates, with CBT mocks and daily doubt support.",
+    educationalLevel: "Class 12 graduates",
+    teaches: ["JEE Main", "JEE Advanced"],
+  },
+];
+
+export const NEET_COURSES: CourseInput[] = [
+  {
+    id: `${SITE_URL}/neet-coaching-in-patna#course`,
+    path: "/neet-coaching-in-patna",
+    name: "NEET Coaching in Patna (Class 11)",
+    description:
+      "Two-year NEET UG classroom program starting in Class 11, with NCERT-based teaching and OMR mock tests.",
+    educationalLevel: "Class 11 entry",
+    teaches: ["NEET UG", "Biology", "Physics", "Chemistry"],
+  },
+  {
+    id: `${SITE_URL}/neet-class-12-in-patna#course`,
+    path: "/neet-class-12-in-patna",
+    name: "NEET Class 12 Target Batch",
+    description:
+      "One-year classroom program covering Class 12 board preparation and the NEET UG syllabus.",
+    educationalLevel: "Class 12",
+    teaches: ["NEET UG", "Class 12 board preparation"],
+  },
+  {
+    id: `${SITE_URL}/neet-dropper-coaching-in-patna#course`,
+    path: "/neet-dropper-coaching-in-patna",
+    name: "NEET Dropper Coaching",
+    description:
+      "NEET UG repeater batch for Class 12 graduates, with classroom instruction, OMR mocks, and a daily doubt desk.",
+    educationalLevel: "Class 12 graduates",
+    teaches: ["NEET UG", "Biology", "Physics", "Chemistry"],
+  },
+];
+
+export const FOUNDATION_COURSES: CourseInput[] = [
+  {
+    id: `${SITE_URL}/class-6-in-patna#course`,
+    path: "/class-6-in-patna",
+    name: "Class 6 Foundation Course",
+    description:
+      "Class 6 classroom foundation program in Patna covering Mathematics, Science, English, Mental Ability.",
+    educationalLevel: "Class 6",
+    teaches: ["Mathematics", "Science", "English", "Mental Ability"],
+  },
+  {
+    id: `${SITE_URL}/class-7-in-patna#course`,
+    path: "/class-7-in-patna",
+    name: "Class 7 Foundation Course",
+    description:
+      "Class 7 classroom foundation program in Patna covering Mathematics, Science, English, Mental Ability.",
+    educationalLevel: "Class 7",
+    teaches: ["Mathematics", "Science", "English", "Mental Ability"],
+  },
+  {
+    id: `${SITE_URL}/class-8-in-patna#course`,
+    path: "/class-8-in-patna",
+    name: "Class 8 Foundation Course",
+    description:
+      "Class 8 classroom foundation program in Patna covering Mathematics, Science, English, Mental Ability.",
+    educationalLevel: "Class 8",
+    teaches: ["Mathematics", "Science", "English", "Mental Ability"],
+  },
+  {
+    id: `${SITE_URL}/class-9-in-patna#course`,
+    path: "/class-9-in-patna",
+    name: "Class 9 Foundation Course",
+    description:
+      "Class 9 classroom foundation program in Patna covering Mathematics, Physics, Chemistry, Biology, Mental Ability.",
+    educationalLevel: "Class 9",
+    teaches: [
+      "Mathematics",
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mental Ability",
+    ],
+  },
+  {
+    id: `${SITE_URL}/class-10-in-patna#course`,
+    path: "/class-10-in-patna",
+    name: "Class 10 Foundation Course",
+    description:
+      "Class 10 classroom foundation program in Patna covering Mathematics, Physics, Chemistry, Biology, Social Science, Mental Ability.",
+    educationalLevel: "Class 10",
+    teaches: [
+      "Mathematics",
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Social Science",
+      "Mental Ability",
+    ],
+  },
+];
 
 export function stripContext(
   node: Record<string, unknown>
@@ -313,17 +414,29 @@ export function buildPageGraph({
   description,
   webPageType = "WebPage",
   breadcrumbs,
+  mainEntity,
+  about,
+  mentions,
+  faqs,
   extraNodes = [],
 }: {
   path: string;
   title: string;
   description: string;
   webPageType?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
-  breadcrumbs: Array<{ name: string; path: string }>;
+  breadcrumbs?: Array<{ name: string; path: string }>;
+  mainEntity?: Record<string, unknown>;
+  about?: Record<string, unknown>;
+  mentions?: Record<string, unknown>;
+  faqs?: Array<{ question: string; answer: string }>;
   extraNodes?: Array<Record<string, unknown>>;
 }): Array<Record<string, unknown>> {
   const pageUrl = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}`;
-  const breadcrumbId = `${pageUrl}#breadcrumb`;
+  const hasBreadcrumbs = Boolean(breadcrumbs && breadcrumbs.length > 0);
+  const hasFaqs = Boolean(faqs && faqs.length > 0);
+  const breadcrumbId = `${pageUrl}#breadcrumbs`;
+  const faqId = `${pageUrl}#faq`;
+
   const webPageNode: Record<string, unknown> = {
     "@type": webPageType,
     "@id": `${pageUrl}#webpage`,
@@ -332,20 +445,41 @@ export function buildPageGraph({
     description,
     inLanguage: "en-IN",
     isPartOf: { "@id": `${SITE_URL}/#website` },
-    about: { "@id": `${SITE_URL}/#organization` },
-    breadcrumb: { "@id": breadcrumbId },
-  };
-  const breadcrumbNode: Record<string, unknown> = {
-    ...stripContext(buildBreadcrumbSchema(breadcrumbs)),
-    "@id": breadcrumbId,
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    ...(mainEntity ? { mainEntity } : {}),
+    ...(about ? { about } : {}),
+    ...(mentions ? { mentions } : {}),
+    ...(hasFaqs ? { hasPart: { "@id": faqId } } : {}),
+    ...(hasBreadcrumbs ? { breadcrumb: { "@id": breadcrumbId } } : {}),
   };
 
-  return [
+  const nodes: Array<Record<string, unknown>> = [
     ORGANIZATION_NODE,
     LOCAL_BUSINESS_NODE,
     WEBSITE_NODE,
     webPageNode,
-    breadcrumbNode,
-    ...extraNodes.map(stripContext),
   ];
+
+  if (hasFaqs && faqs) {
+    nodes.push({
+      ...stripContext(buildFaqSchema(faqs)),
+      "@id": faqId,
+      name: `Frequently asked questions about ${title}`,
+      isPartOf: { "@id": `${pageUrl}#webpage` },
+      inLanguage: "en-IN",
+    });
+  }
+
+  if (hasBreadcrumbs && breadcrumbs) {
+    nodes.push({
+      ...stripContext(buildBreadcrumbSchema(breadcrumbs)),
+      "@id": breadcrumbId,
+    });
+  }
+
+  for (const node of extraNodes) {
+    nodes.push(stripContext(node));
+  }
+
+  return nodes;
 }

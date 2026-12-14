@@ -5,6 +5,7 @@ import {
   SITE_URL,
   buildPageGraph,
   buildPageMetadata,
+  buildWebAppNode,
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -18,34 +19,26 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function CollegePredictorPage() {
-  const webAppSchema = {
-    "@type": "WebApplication",
-    "@id": `${SITE_URL}/college-predictor#app`,
-    name: "Team Excellent JEE & NEET College Predictor",
-    url: `${SITE_URL}/college-predictor`,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "All",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "INR",
-    },
-    publisher: {
-      "@id": `${SITE_URL}/#organization`,
-    },
-  };
+  const name = "JEE & NEET College Predictor";
+  const description =
+    "Explore possible engineering or medical college options using past counselling cutoffs.";
 
   const nodes = buildPageGraph({
     path: "/college-predictor",
-    title:
-      "JEE & NEET College Predictor 2026 | Predict IIT, NIT & AIIMS Admission - Team Excellent",
-    description:
-      "Find eligible IITs, NITs, IIITs, AIIMS, and Government Medical Colleges based on your JEE or NEET rank and category with Team Excellent's College Predictor.",
+    title: name,
+    description,
+    mainEntity: { "@id": `${SITE_URL}/college-predictor#application` },
     breadcrumbs: [
       { name: "Home", path: "/" },
-      { name: "College Predictor", path: "/college-predictor" },
+      { name, path: "/college-predictor" },
     ],
-    extraNodes: [webAppSchema],
+    extraNodes: [
+      buildWebAppNode({
+        path: "/college-predictor",
+        name,
+        description,
+      }),
+    ],
   });
 
   return (
