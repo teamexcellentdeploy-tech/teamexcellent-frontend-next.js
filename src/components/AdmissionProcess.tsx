@@ -20,7 +20,7 @@ export default function AdmissionProcess() {
     },
     {
       id: 2,
-      title: "Appear for T-MAT",
+      title: "Appear for TE-MAT",
       description:
         "Take the Team Excellent Mentorship & Admission Test to assess your current preparation level.",
     },
@@ -28,7 +28,7 @@ export default function AdmissionProcess() {
       id: 3,
       title: "Scholarship Evaluation",
       description:
-        "Qualify for up to 100% tuition fee waivers based on your T-MAT score.",
+        "Qualify for up to 100% tuition fee waivers based on your TE-MAT score.",
     },
     {
       id: 4,
@@ -55,7 +55,7 @@ export default function AdmissionProcess() {
   return (
     <div className="w-full">
       <ProgramHero
-        eyebrow="Admissions Open 2026–27 · T-MAT Scholarship"
+        eyebrow="Admissions Open 2026–27 · TE-MAT Scholarship"
         headingLine1="Admission Procedure"
         headingLine2="& Guidelines"
         subtitle="Follow five simple steps to enroll in our IIT-JEE, NEET UG, or Class 6–10 Foundation batches at our Patna campus."
@@ -104,11 +104,11 @@ export default function AdmissionProcess() {
             ))}
           </div>
 
-          {/* T-MAT Scholarship Slabs */}
+          {/* TE-MAT Scholarship Slabs */}
           <div className="mt-16 bg-[#F8F8FA] border border-zinc-200 rounded-xl p-8">
             <div className="mb-6">
               <span className="text-xs font-semibold uppercase tracking-widest text-zinc-500">
-                T-MAT Scholarship Slabs
+                TE-MAT Scholarship Slabs
               </span>
               <h3 className="text-2xl font-bold text-zinc-900 mt-1">
                 Merit-Based Tuition Fee Waivers
@@ -120,25 +120,25 @@ export default function AdmissionProcess() {
                 {
                   pct: "100%",
                   label: "Full Waiver",
-                  desc: "Top 10 rankers in T-MAT entrance exam",
+                  desc: "Top 10 rankers in TE-MAT entrance exam",
                   color: "text-[#522871]",
                 },
                 {
                   pct: "75%",
                   label: "Scholarship",
-                  desc: "Score above 90% marks in T-MAT",
+                  desc: "Score above 90% marks in TE-MAT",
                   color: "text-[#b72e2f]",
                 },
                 {
                   pct: "50%",
                   label: "Scholarship",
-                  desc: "Score 75% to 89% marks in T-MAT",
+                  desc: "Score 75% to 89% marks in TE-MAT",
                   color: "text-zinc-900",
                 },
                 {
                   pct: "25%",
                   label: "Scholarship",
-                  desc: "Score 60% to 74% marks in T-MAT",
+                  desc: "Score 60% to 74% marks in TE-MAT",
                   color: "text-emerald-700",
                 },
               ].map((slab, idx) => (
@@ -171,7 +171,7 @@ export default function AdmissionProcess() {
                 "4 recent passport-size photographs",
                 "Mark sheet copy of previous qualifying exam",
                 "Aadhaar Card or valid student ID proof",
-                "T-MAT admit card and score card",
+                "TE-MAT admit card and score card",
                 "Duly filled admission form",
                 "Parent/guardian contact and ID details",
               ].map((doc, idx) => (

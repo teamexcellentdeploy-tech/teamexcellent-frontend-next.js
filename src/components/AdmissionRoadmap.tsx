@@ -25,7 +25,7 @@ export default function AdmissionRoadmap() {
     },
     {
       number: "03",
-      title: "T-MAT Scholarship Test",
+      title: "TE-MAT Scholarship Test",
       desc: "Take the Team Excellent Mentorship & Admission Test to qualify for up to 100% tuition fee waivers.",
       icon: <GraduationCap className="w-5 h-5 text-[#522871]" />,
     },

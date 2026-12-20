@@ -45,7 +45,7 @@ const AT_A_GLANCE = [
     info: "Chapter, part-syllabus and full-syllabus tests, JEE Main and Advanced mocks",
   },
   { detail: "Doubt support", info: "Daily doubt desk with 1-on-1 faculty time" },
-  { detail: "Scholarship", info: "Up to 100% via T-MAT (free registration)" },
+  { detail: "Scholarship", info: "Up to 100% via TE-MAT (free registration)" },
   {
     detail: "Address",
     info: "Near NMCH College, Bajar Samiti, New Kunj Colony, Saketpuri, Patna, Bihar 800016",
@@ -147,12 +147,12 @@ const JEE_COACHING_FAQS = [
   {
     question: "Are scholarships available for JEE courses?",
     answer:
-      "Yes. The T-MAT scholarship test offers scholarships of up to 100% based on performance. Call +91 9942000371 for the next date.",
+      "Yes. The TE-MAT scholarship test offers scholarships of up to 100% based on performance. Call +91 9942000371 for the next date.",
   },
   {
     question: "What is the fee for JEE coaching in Patna?",
     answer:
-      "Fees vary by program duration and T-MAT scholarship eligibility. Module books and CBT mocks are included; contact our Patna admission desk on +91 9942000371 for the current written fee breakdown and instalment options.",
+      "Fees vary by program duration and TE-MAT scholarship eligibility. Module books and CBT mocks are included; contact our Patna admission desk on +91 9942000371 for the current written fee breakdown and instalment options.",
   },
   {
     question: "How can I take admission to Team Excellent?",
@@ -191,7 +191,7 @@ export default function JeeClass12() {
             "Class 11, 12 & Dropper",
             "Main & Advanced Batches",
             "Daily 1-on-1 Doubt Desk",
-            "T-MAT Up to 100% Scholarship",
+            "TE-MAT Up to 100% Scholarship",
           ]}
           subtitle="Team Excellent Career Institute offers classroom JEE coaching in Patna for JEE Main and JEE Advanced, with programs for Class 11, Class 12 and dropper students. Our approach combines concept-based teaching, batches averaging 40 students, weekly tests with performance analysis, and a daily 1-on-1 doubt desk."
           accent="plum"
@@ -598,20 +598,20 @@ export default function JeeClass12() {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#522871] mb-2">
                   <Award className="w-4 h-4" />
-                  <span>Fees &amp; T-MAT Scholarship</span>
+                  <span>Fees &amp; TE-MAT Scholarship</span>
                 </div>
                 <h2 id="fees-admission" className="text-xl font-bold text-[#1E1B4B] mb-2 scroll-mt-24">
                   JEE coaching fees &amp; admission steps
                 </h2>
                 <p className="text-sm text-zinc-700 leading-relaxed mb-3">
-                  Fees depend on the program duration and T-MAT scholarship
+                  Fees depend on the program duration and TE-MAT scholarship
                   performance (up to 100% waiver). All printed module books and
                   CBT mock tests are included.
                 </p>
                 <ol className="space-y-1 text-sm text-zinc-700 list-decimal pl-5">
                   <li>Submit enquiry or call +91 9942000371</li>
                   <li>Attend academic counselling &amp; free demo class</li>
-                  <li>Appear in T-MAT scholarship test</li>
+                  <li>Appear in TE-MAT scholarship test</li>
                   <li>Complete registration &amp; receive batch schedule</li>
                 </ol>
               </div>
@@ -627,7 +627,7 @@ export default function JeeClass12() {
                   href="/scholarship"
                   className="px-4 py-2 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-50 text-[#1E1B4B] text-xs font-semibold"
                 >
-                  T-MAT Scholarship Details
+                  TE-MAT Scholarship Details
                 </Link>
               </div>
             </div>

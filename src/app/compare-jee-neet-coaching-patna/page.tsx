@@ -9,7 +9,7 @@ import {
 export const metadata = buildPageMetadata({
   title: "Compare JEE & NEET Coaching in Patna (2027 Guide) | Team Excellent",
   description:
-    "Compare small-batch Patna classroom coaching vs large national chains and online apps on batch size, daily doubt support, test series, and T-MAT scholarships.",
+    "Compare small-batch Patna classroom coaching vs large national chains and online apps on batch size, daily doubt support, test series, and TE-MAT scholarships.",
   path: "/compare-jee-neet-coaching-patna",
   keywords:
     "compare JEE coaching in Patna, compare NEET coaching in Patna, Team Excellent vs large coaching chains, offline vs online coaching Patna, best coaching batch size Patna",
@@ -37,7 +37,7 @@ export default function CompareCoachingPage() {
       {
         "@type": "ListItem",
         position: 3,
-        name: "T-MAT Scholarship & Admission Test",
+        name: "TE-MAT Scholarship & Admission Test",
         url: `${SITE_URL}/scholarship`,
       },
     ],
@@ -47,7 +47,7 @@ export default function CompareCoachingPage() {
     path: "/compare-jee-neet-coaching-patna",
     title: "Compare JEE & NEET Coaching in Patna (2027 Guide) | Team Excellent",
     description:
-      "Compare small-batch Patna classroom coaching vs large national chains and online apps on batch size, daily doubt support, test series, and T-MAT scholarships.",
+      "Compare small-batch Patna classroom coaching vs large national chains and online apps on batch size, daily doubt support, test series, and TE-MAT scholarships.",
     breadcrumbs: [
       { name: "Home", path: "/" },
       {

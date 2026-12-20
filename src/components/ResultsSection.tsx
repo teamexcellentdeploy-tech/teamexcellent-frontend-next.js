@@ -267,7 +267,7 @@ export default function ResultsSection() {
               </h3>
               <p className="text-purple-100 text-sm leading-relaxed mb-6">
                 Apply online or visit our Bajar Samiti / Saketpuri admission
-                desk for batch counseling and T-MAT scholarship registration.
+                desk for batch counseling and TE-MAT scholarship registration.
               </p>
             </div>
 

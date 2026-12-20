@@ -68,7 +68,7 @@ export const ABOUT_FAQS = [
   },
   {
     q: "Can students apply for fee scholarships before joining?",
-    a: "Yes. Students can appear in the T-MAT Scholarship Test to qualify for up to 100% tuition fee waivers based on merit.",
+    a: "Yes. Students can appear in the TE-MAT Scholarship Test to qualify for up to 100% tuition fee waivers based on merit.",
   },
 ];
 
@@ -529,7 +529,7 @@ export default function AboutContent() {
               </h2>
               <p className="text-purple-100 text-sm leading-relaxed mb-6">
                 Meet our faculty counselors, review sample study modules, or
-                register for the T-MAT scholarship exam.
+                register for the TE-MAT scholarship exam.
               </p>
             </div>
 

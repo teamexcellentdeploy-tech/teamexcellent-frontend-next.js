@@ -29,7 +29,11 @@ export default function AdminEnrollments() {
         try {
             setLoading(true);
             const data = await fetchEnrollments();
-            setEnrollments(data.enrollments);
+            setEnrollments(data.enrollments.map(enrollment => ({
+                ...enrollment,
+                course: enrollment.course.replace(/\bte?-mat\b/gi, 'TE-MAT'),
+                query: enrollment.query?.replace(/^Registered through te?-mat Scholarship Popup$/i, 'Registered through TE-MAT Scholarship Popup'),
+            })));
         } catch (error) {
             console.error('Error loading enrollments:', error);
             toast.error('Failed to load enrollments');
@@ -275,7 +279,7 @@ export default function AdminEnrollments() {
                                                 </td>
                                                 <td className="px-3 py-3 font-medium">
                                                     <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold mb-2 ${
-                                                        e.course.includes('TE-MAT') 
+                                                        e.course.includes('TE-MAT')
                                                         ? 'bg-yellow-100 text-yellow-800 border border-yellow-200 shadow-sm' 
                                                         : 'bg-blue-50 text-blue-700'
                                                     }`}>

@@ -10,6 +10,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
+      data-site-whatsapp
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"

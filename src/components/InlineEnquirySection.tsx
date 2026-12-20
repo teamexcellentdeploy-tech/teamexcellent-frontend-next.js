@@ -88,7 +88,7 @@ export default function InlineEnquirySection({
             {heading}
           </h2>
           <p className="text-sm sm:text-base text-zinc-600 leading-relaxed">
-            Request batch timings, fee breakdowns, T-MAT scholarship details, or a free demo class at our Patna campus.
+            Request batch timings, fee breakdowns, TE-MAT scholarship details, or a free demo class at our Patna campus.
           </p>
 
           <div className="space-y-3 pt-2 text-sm text-zinc-700">

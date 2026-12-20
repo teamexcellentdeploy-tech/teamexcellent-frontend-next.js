@@ -10,7 +10,7 @@ const EnrollmentForm = dynamic(() => import("./EnrollmentForm"), {
   ssr: false,
 });
 
-export default function TMatSection({
+export default function TematSection({
   theme = "purple",
 }: {
   theme?: "purple" | "red";
@@ -28,7 +28,7 @@ export default function TMatSection({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-7">
               <span className="inline-block bg-white/15 text-white text-xs font-semibold uppercase px-3 py-1 rounded-md tracking-wider border border-white/20">
-                T-MAT Scholarship Test
+                TE-MAT Scholarship Test
               </span>
               <h2 className="text-3xl sm:text-4xl font-bold mt-5 mb-4 tracking-tight leading-tight">
                 Up to 100% Tuition Scholarship on{" "}
@@ -51,7 +51,7 @@ export default function TMatSection({
                 >
                   NEET UG
                 </Link>{" "}
-                can appear in T-MAT (Team Excellent Mentorship &amp; Admission
+                can appear in TE-MAT (Team Excellent Mentorship &amp; Admission
                 Test) for merit-based fee waivers. Review the{" "}
                 <Link
                   href="/admission"
@@ -74,7 +74,7 @@ export default function TMatSection({
                   onClick={() => setIsModalOpen(true)}
                   className="bg-white text-zinc-900 hover:bg-zinc-100 font-semibold px-6 py-3 rounded-lg text-sm transition-colors inline-flex items-center gap-2"
                 >
-                  Register for T-MAT
+                  Register for TE-MAT
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-white/90 font-medium">
@@ -107,7 +107,7 @@ export default function TMatSection({
         <EnrollmentForm
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          initialCourse="T-MAT Scholarship"
+          initialCourse="TE-MAT Scholarship"
         />
       )}
     </section>

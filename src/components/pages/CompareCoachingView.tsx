@@ -41,7 +41,7 @@ const COMPARISON_MATRIX = [
   },
   {
     parameter: "Fee & Scholarship",
-    teamExcellent: "Transparent written breakdown + up to 100% waiver via T-MAT",
+    teamExcellent: "Transparent written breakdown + up to 100% waiver via TE-MAT",
     largeChain: "National fee slabs + centre-specific scholarship tests",
     onlineApp: "Low subscription cost; no physical classroom or OMR/CBT lab",
   },
@@ -62,7 +62,7 @@ const MODEL_STRENGTHS = [
       "35–45 student cap so teachers know your weak chapters by name",
       "Same-day 1-on-1 doubt desk after lectures to prevent unresolved backlogs",
       "Both NTA CBT computer labs (for JEE) and OMR halls (for NEET) in Saketpuri, Patna",
-      "Merit-based scholarships up to 100% via T-MAT with transparent written fee terms",
+      "Merit-based scholarships up to 100% via TE-MAT with transparent written fee terms",
     ],
     considerIf:
       "You want structured daily accountability, direct access to IITian & senior faculty, and small-group test analysis in Patna.",
@@ -107,8 +107,8 @@ const COMPARE_FAQS = [
     a: "Yes. Students and parents can book a free demo class and visit our Saketpuri / Bajar Samiti campus in Patna (near NMCH) to inspect classrooms, review study material, and speak directly with faculty.",
   },
   {
-    q: "How does the T-MAT scholarship compare to other admission tests?",
-    a: "T-MAT (Team Excellent Mentorship & Admission Test) has free registration in both online and offline modes and awards up to 100% tuition fee waivers based on merit.",
+    q: "How does the TE-MAT scholarship compare to other admission tests?",
+    a: "TE-MAT (Team Excellent Mentorship & Admission Test) has free registration in both online and offline modes and awards up to 100% tuition fee waivers based on merit.",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function CompareCoachingView() {
               href="/scholarship"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white border border-zinc-300 hover:border-[#522871] text-[#1E1B4B] font-semibold text-sm transition-colors"
             >
-              Apply for T-MAT Scholarship
+              Apply for TE-MAT Scholarship
             </Link>
             <a
               href="tel:+919942000371"

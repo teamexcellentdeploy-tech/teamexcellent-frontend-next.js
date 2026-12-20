@@ -63,8 +63,8 @@ export const CAMPUS_FAQS = [
     a: "Yes. Separate boys and girls hostels, PGs, and quiet reading libraries are located within a 5-minute walk of our Saketpuri campus.",
   },
   {
-    q: "How do I register for the T-MAT Scholarship Test?",
-    a: "You can register online on the Scholarship page or fill out the callback form here to book your offline T-MAT test slot in Patna.",
+    q: "How do I register for the TE-MAT Scholarship Test?",
+    a: "You can register online on the Scholarship page or fill out the callback form here to book your offline TE-MAT test slot in Patna.",
   },
 ];
 

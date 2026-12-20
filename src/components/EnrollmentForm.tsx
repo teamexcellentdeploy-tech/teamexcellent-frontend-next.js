@@ -258,7 +258,7 @@ export default function EnrollmentForm({
             </h2>
             <p className="text-zinc-600 text-sm sm:text-base mb-6 leading-relaxed max-w-md mx-auto">
               Our Saketpuri, Patna admission desk will call you shortly with
-              batch timings, fee details, and T-MAT dates.
+              batch timings, fee details, and TE-MAT dates.
             </p>
             <button
               type="button"

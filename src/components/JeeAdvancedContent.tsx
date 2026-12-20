@@ -47,7 +47,7 @@ const AT_A_GLANCE = [
   },
   {
     detail: "Scholarship",
-    info: "Up to 100% tuition waiver through the T-MAT exam (free registration)",
+    info: "Up to 100% tuition waiver through the TE-MAT exam (free registration)",
   },
   {
     detail: "Address",
@@ -194,12 +194,12 @@ const JEE_ADV_FAQS = [
   {
     question: "What is the JEE Advanced coaching fee at Team Excellent?",
     answer:
-      "Fees depend on the program (Class 11, Class 12 or dropper) and any scholarship. Module books and CBT mock tests are included, and scholarships of up to 100% are available through the T-MAT exam. Call +91 9942000371 for the current written fee structure.",
+      "Fees depend on the program (Class 11, Class 12 or dropper) and any scholarship. Module books and CBT mock tests are included, and scholarships of up to 100% are available through the TE-MAT exam. Call +91 9942000371 for the current written fee structure.",
   },
   {
     question: "How can I join JEE Advanced coaching at Team Excellent?",
     answer:
-      "Submit an online enquiry, take academic counselling, appear for the T-MAT scholarship test, choose your batch and begin. You can also visit the Saketpuri campus or call +91 9942000371.",
+      "Submit an online enquiry, take academic counselling, appear for the TE-MAT scholarship test, choose your batch and begin. You can also visit the Saketpuri campus or call +91 9942000371.",
   },
   {
     question: "When is JEE Advanced 2027?",
@@ -699,7 +699,7 @@ export default function JeeAdvancedContent() {
             <ol className="space-y-1.5 text-sm text-zinc-700 list-decimal pl-5">
               <li>Submit an online enquiry or call +91 9942000371</li>
               <li>Attend 1-on-1 academic counselling &amp; a free demo class</li>
-              <li>Take the T-MAT scholarship test (up to 100% tuition waiver)</li>
+              <li>Take the TE-MAT scholarship test (up to 100% tuition waiver)</li>
               <li>Review written fee breakdown &amp; select your batch</li>
             </ol>
             <p className="text-sm text-zinc-700 pt-2">

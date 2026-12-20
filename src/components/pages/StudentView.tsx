@@ -18,7 +18,7 @@ export default function Student() {
         eyebrow="Student Portal · AITS Online Practice & Marks"
         headingLine1="AITS Online Practice"
         headingLine2="& Student Scorecards"
-        subtitle="Check your T-MAT scholarship marksheet, download your official report card PDF, or launch the AITS Online Examination Practice Centre for JEE, NEET, and Board mock tests."
+        subtitle="Check your TE-MAT scholarship marksheet, download your official report card PDF, or launch the AITS Online Examination Practice Centre for JEE, NEET, and Board mock tests."
         accent="plum"
         defaultSlide="jee"
         primaryCtaLabel="Book Free Demo"

@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Best NEET Coaching in Patna 2027 | Team Excellent",
   description:
-    "Top NEET-UG coaching in Patna with doctor faculty, NCERT mastery, 35–45 student batches, OMR mocks & up to 100% T-MAT scholarship. Book a free demo.",
+    "Top NEET-UG coaching in Patna with doctor faculty, NCERT mastery, 35–45 student batches, OMR mocks & up to 100% TE-MAT scholarship. Book a free demo.",
   keywords: "best neet coaching in patna, best coaching for neet in patna, neet coaching in patna, best institute for neet in patna, top neet coaching in bihar, neet medical coaching patna, patna neet coaching fees, neet preparation institute in patna, Team Excellent Patna, medical entrance coaching Patna",
   path: "/best-neet-coaching-in-patna",
 });

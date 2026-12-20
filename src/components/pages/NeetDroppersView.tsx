@@ -32,7 +32,7 @@ const AT_A_GLANCE = [
   { label: "Batch Size", value: "35–45 Students per Classroom Batch" },
   { label: "Schedule", value: "5–6 Days/Week · 5–6 Hours Daily Classroom + Doubt Desk" },
   { label: "Testing Pattern", value: "Weekly Chapter Tests + 50+ Pen-Paper OMR Mock Tests" },
-  { label: "Scholarship", value: "Up to 100% Tuition Waiver via T-MAT" },
+  { label: "Scholarship", value: "Up to 100% Tuition Waiver via TE-MAT" },
   { label: "Patna Campus", value: "Saketpuri & Bajar Samiti (near NMCH), Patna 800016" },
 ];
 

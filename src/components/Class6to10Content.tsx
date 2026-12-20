@@ -172,11 +172,11 @@ function Class6to10Content() {
     },
     {
       question: "What is the foundation course fee?",
-      answer: "Our foundation course fees are affordable. Scholarships up to 100% are available based on T-MAT test scores. Contact our Patna campus for specific batch fee schedules."
+      answer: "Our foundation course fees are affordable. Scholarships up to 100% are available based on TE-MAT test scores. Contact our Patna campus for specific batch fee schedules."
     },
     {
       question: "How can students take admission?",
-      answer: "Parents can visit our institute near NMCH College, Saketpuri, Patna, register online on our official website, or enroll their child via the T-MAT scholarship exam."
+      answer: "Parents can visit our institute near NMCH College, Saketpuri, Patna, register online on our official website, or enroll their child via the TE-MAT scholarship exam."
     }
   ];
 

@@ -7,12 +7,12 @@ export const admissionFaqs: FaqItem[] = [
   {
     question: "How can I take admission to Team Excellent?",
     answer:
-      "You can apply for admission by filling out the online enquiry form on our website, registering for the T-MAT scholarship exam, or visiting our Patna campus near NMCH College directly.",
+      "You can apply for admission by filling out the online enquiry form on our website, registering for the TE-MAT scholarship exam, or visiting our Patna campus near NMCH College directly.",
   },
   {
     question: "What is the admission process?",
     answer:
-      "The process is simple: 1. Submit an enquiry, 2. Receive academic counseling, 3. Attempt the T-MAT test for scholarships, 4. Submit documents, and 5. Complete enrollment.",
+      "The process is simple: 1. Submit an enquiry, 2. Receive academic counseling, 3. Attempt the TE-MAT test for scholarships, 4. Submit documents, and 5. Complete enrollment.",
   },
   {
     question: "Which documents are required for admission?",
@@ -27,7 +27,7 @@ export const admissionFaqs: FaqItem[] = [
   {
     question: "Is there an admission test?",
     answer:
-      "Yes, we conduct the Team Excellent Mentorship & Admission Test (T-MAT) which helps evaluate student level and awards up to 100% fee scholarships.",
+      "Yes, we conduct the Team Excellent Mentorship & Admission Test (TE-MAT) which helps evaluate student level and awards up to 100% fee scholarships.",
   },
   {
     question: "Can I visit the Team Excellent center before admission?",
@@ -37,7 +37,7 @@ export const admissionFaqs: FaqItem[] = [
   {
     question: "What are the course fees?",
     answer:
-      "Course fees vary depending on the class level and batch structure. We offer competitive fee models and generous scholarship waivers based on the T-MAT exam.",
+      "Course fees vary depending on the class level and batch structure. We offer competitive fee models and generous scholarship waivers based on the TE-MAT exam.",
   },
   {
     question: "Are installment/payment options available?",

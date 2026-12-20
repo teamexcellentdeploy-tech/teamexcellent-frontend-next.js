@@ -37,7 +37,7 @@ export const NEET_DROPPER_FAQS = [
   {
     question: "What is the fee structure and scholarship for NEET dropper coaching?",
     answer:
-      "Ask our Saketpuri, Patna admissions desk for a written fee breakdown and installment options. Eligible students can earn up to 100% tuition fee waivers through the Team Excellent Mentorship & Admission Test (T-MAT).",
+      "Ask our Saketpuri, Patna admissions desk for a written fee breakdown and installment options. Eligible students can earn up to 100% tuition fee waivers through the Team Excellent Mentorship & Admission Test (TE-MAT).",
   },
   {
     question: "Where is Team Excellent NEET dropper coaching located in Patna?",

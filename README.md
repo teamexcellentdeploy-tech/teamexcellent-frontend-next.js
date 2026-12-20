@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## TE-MAT ad campaign
+
+Use `/te-mat` as the ad destination. The form saves leads through the enrollment API and opens `/te-mat/thank-you` after a successful submission.
+
+Set these public environment variables on the deployment and rebuild:
+
+- `NEXT_PUBLIC_META_PIXEL_ID` accepts the numeric Meta Pixel ID. The campaign sends `PageView` and sends `Lead` after a saved registration.
+- `NEXT_PUBLIC_GTM_ID` accepts a web container ID beginning with `GTM-`. Create a Custom Event trigger named `te_mat_registration_success` for the conversion tags you want to run through GTM.
+
+For a given Meta Pixel ID, use either the direct integration or a Meta tag inside GTM to record the lead. The built-in conversion payload contains only the event and form names.

@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState } from 'react'
+import React from 'react'
 import Navbar from "@/components/Navbar"
 import Footer from "@/components/Footer"
-import TematEnrollmentForm from "@/components/TematEnrollmentForm"
+import { useOpenTematRegistration } from "@/components/TematRegistration"
 import StudentMarks from "@/components/StudentMarks"
 import { Award, Calendar, BookOpen, Clock, Users, ShieldAlert, CheckCircle } from 'lucide-react'
 import TrustedSection from "@/components/TrustedSection"
@@ -13,7 +13,7 @@ import RotatingText from "@/components/RotatingText"
 import InPageJumpLinks from "@/components/InPageJumpLinks"
 
 export default function Scholarship() {
-  const [isTmatOpen, setIsTmatOpen] = useState(false)
+  const openRegistration = useOpenTematRegistration()
 
   return (
     <>
@@ -42,7 +42,7 @@ export default function Scholarship() {
               <Award className="w-8 h-8" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-[#0B0B45] mb-4">
-              T-MAT{" "}
+              TE-MAT{" "}
               <RotatingText
                 texts={[
                   "Scholarship Test",
@@ -62,7 +62,7 @@ export default function Scholarship() {
             </h1>
             <div className="w-24 h-1 bg-[#9333ea] mx-auto rounded-full mb-6"></div>
             <p className="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
-              Earn up to <strong className="text-purple-700">100% Scholarship</strong> on course tuition fees. Team Excellent Mentorship & Admission Test (T-MAT) identifies and rewards bright minds, providing financial aid and elite mentoring to crack IIT-JEE & NEET.
+              Earn up to <strong className="text-purple-700">100% Scholarship</strong> on course tuition fees. Team Excellent Mentorship & Admission Test (TE-MAT) identifies and rewards bright minds, providing financial aid and elite mentoring to crack IIT-JEE & NEET.
             </p>
           </div>
 
@@ -75,7 +75,7 @@ export default function Scholarship() {
             <div className="bg-white rounded-3xl p-8 border border-gray-100 shadow-sm">
               <h3 className="text-2xl font-bold text-[#0B0B45] mb-6 flex items-center gap-2">
                 <BookOpen className="w-6 h-6 text-purple-700" />
-                T-MAT Exam Pattern
+                TE-MAT Exam Pattern
               </h3>
               <div className="space-y-4">
                 {[
@@ -118,7 +118,7 @@ export default function Scholarship() {
               <div className="p-4 bg-purple-50 rounded-2xl border border-purple-100 flex items-start gap-3">
                 <Calendar className="w-5 h-5 text-purple-700 shrink-0 mt-0.5" />
                 <p className="text-xs text-purple-800 leading-relaxed">
-                  T-MAT is conducted every Sunday at our Patna study center. Once registered, our admission counselors will contact you to assign your test batch timing.
+                  TE-MAT is conducted every Sunday at our Patna study center. Once registered, our admission counselors will contact you to assign your test batch timing.
                 </p>
               </div>
             </div>
@@ -128,15 +128,15 @@ export default function Scholarship() {
           {/* Registration Section */}
           <div id="enquiry-form" className="scroll-mt-24 max-w-4xl mx-auto bg-gradient-to-r from-[#5B2D7C] to-[#b72e2f] rounded-[2.5rem] p-8 md:p-16 text-white text-center shadow-xl relative overflow-hidden">
             <div className="absolute left-0 top-0 translate-x-[-10%] translate-y-[-10%] w-96 h-96 bg-white/5 rounded-full blur-3xl pointer-events-none" />
-            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Register for T-MAT Today</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold mb-4">Register for TE-MAT Today</h2>
             <p className="text-purple-100 text-base max-w-2xl mx-auto mb-8">
               Take the first step towards academic excellence. Apply online today to secure your test date and claim up to 100% scholarship.
             </p>
             <button 
-              onClick={() => setIsTmatOpen(true)}
+              onClick={openRegistration}
               className="px-10 py-4 bg-white text-[#5B2D7C] font-bold rounded-2xl hover:bg-purple-50 transition-all shadow-lg text-base active:scale-95 duration-200"
             >
-              Fill T-MAT Registration Form
+              Fill TE-MAT Registration Form
             </button>
           </div>
 
@@ -145,12 +145,6 @@ export default function Scholarship() {
         <Testimonials />
         <ExploreLinks />
       </main>
-
-      {/* T-MAT Form Modal Component */}
-      <TematEnrollmentForm 
-        isOpen={isTmatOpen} 
-        onClose={() => setIsTmatOpen(false)} 
-      />
 
       <Footer />
     </>

@@ -32,7 +32,7 @@ const AT_A_GLANCE = [
   { label: "Batch Size", value: "35–45 Students per Classroom Batch" },
   { label: "Testing Mode", value: "Weekly Pen-and-Paper OMR Mock Tests + Mistake Analysis" },
   { label: "Doubt Support", value: "Daily 1-on-1 In-Person Faculty Doubt Desk" },
-  { label: "Scholarship", value: "Up to 100% Tuition Waiver via T-MAT" },
+  { label: "Scholarship", value: "Up to 100% Tuition Waiver via TE-MAT" },
   { label: "Campus Location", value: "Saketpuri & Bajar Samiti (near NMCH), Patna 800016" },
 ];
 
@@ -410,7 +410,7 @@ export default function MedicalCoachingView() {
                 <ul className="space-y-2.5 text-sm">
                   <li>
                     <Link href="/scholarship" className="text-[#522871] font-medium hover:underline inline-flex items-center gap-1.5">
-                      <ClipboardCheck className="w-4 h-4" /> Apply for T-MAT (Up to 100% Waiver)
+                      <ClipboardCheck className="w-4 h-4" /> Apply for TE-MAT (Up to 100% Waiver)
                     </Link>
                   </li>
                   <li>

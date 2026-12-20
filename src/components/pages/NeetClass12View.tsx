@@ -107,7 +107,7 @@ export default function NeetClass12() {
     { feature: "Class Duration", detail: "4 to 4.5 Hours Daily (Lectures + Doubt Counters)" },
     { feature: "Study Material", detail: "Full Printed Modules, Daily Practice Problems (DPPs), Formula Sheets" },
     { feature: "Testing Schedule", detail: "Weekly Minor Tests + Bi-Weekly Major OMR CBT Mock Tests" },
-    { feature: "Scholarship Support", detail: "Up to 100% Fee Waiver via T-MAT Scholarship Test" }
+    { feature: "Scholarship Support", detail: "Up to 100% Fee Waiver via TE-MAT Scholarship Test" }
   ];
 
   const faqs = [
@@ -129,7 +129,7 @@ export default function NeetClass12() {
     },
     {
       q: "Can students apply for scholarships in the Class 12 NEET batch?",
-      a: "Yes! Students can participate in our T-MAT (Team Excellent Mentorship & Admission Test) to avail merit-based scholarships up to 100% on tuition fees."
+      a: "Yes! Students can participate in our TE-MAT (Team Excellent Mentorship & Admission Test) to avail merit-based scholarships up to 100% on tuition fees."
     },
     {
       q: "How can I take admission in the NEET Class 12 coaching program?",
@@ -140,7 +140,7 @@ export default function NeetClass12() {
   const seoClusters = [
     { label: "NEET Coaching in Patna", to: "/neet-coaching-in-patna" },
     { label: "NEET Droppers Batch", to: "/neet-dropper-coaching-in-patna" },
-    { label: "T-MAT Scholarship Scheme", to: "/scholarship" },
+    { label: "TE-MAT Scholarship Scheme", to: "/scholarship" },
     { label: "Study Material & DPPs", to: "/study-material" },
     { label: "NEET Test Series", to: "/test-series" },
     { label: "NEET Rank Predictor", to: "/rank-predictor" },

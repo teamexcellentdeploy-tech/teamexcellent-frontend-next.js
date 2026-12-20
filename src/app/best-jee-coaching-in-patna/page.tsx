@@ -24,7 +24,7 @@ const JEE_PAGE_FAQS = [
   {
     question: "What is the fee for JEE coaching in Patna?",
     answer:
-      "Fees vary by institute, programme duration and scholarship eligibility. At Team Excellent, request a written fee breakdown from our Patna admissions desk for your chosen batch, with merit-based scholarships of up to 100% of tuition available through T-MAT.",
+      "Fees vary by institute, programme duration and scholarship eligibility. At Team Excellent, request a written fee breakdown from our Patna admissions desk for your chosen batch, with merit-based scholarships of up to 100% of tuition available through TE-MAT.",
   },
   {
     question: "Does Team Excellent have a JEE dropper batch?",
@@ -55,7 +55,7 @@ const JEE_PAGE_FAQS = [
   {
     question: "Do you offer a scholarship test?",
     answer:
-      "Yes. T-MAT (Team Excellent Mentorship & Admission Test) offers up to 100% tuition scholarship based on merit. Registration is free, and you can contact us at +91 9942000371 for the next test date.",
+      "Yes. TE-MAT (Team Excellent Mentorship & Admission Test) offers up to 100% tuition scholarship based on merit. Registration is free, and you can contact us at +91 9942000371 for the next test date.",
   },
   {
     question: "Do you offer a free demo class?",
@@ -72,7 +72,7 @@ const JEE_PAGE_FAQS = [
 export const metadata: Metadata = buildPageMetadata({
   title: "Best JEE Coaching in Patna 2027 | Team Excellent",
   description:
-    "Compare Class 11, 12 & JEE dropper programs in Patna, IITian faculty, batch sizes, fees, and T-MAT scholarships up to 100%. Book a free demo.",
+    "Compare Class 11, 12 & JEE dropper programs in Patna, IITian faculty, batch sizes, fees, and TE-MAT scholarships up to 100%. Book a free demo.",
   keywords:
     "best JEE coaching in Patna, JEE coaching in Patna 2027, IIT JEE coaching Patna, Class 11 JEE coaching Patna, Class 12 JEE coaching Patna, JEE dropper batch Patna, Team Excellent Patna",
   path: "/best-jee-coaching-in-patna",

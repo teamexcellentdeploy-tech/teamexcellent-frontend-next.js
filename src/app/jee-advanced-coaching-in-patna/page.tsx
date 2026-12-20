@@ -52,12 +52,12 @@ const JEE_ADV_FAQS = [
   {
     question: "What is the JEE Advanced coaching fee at Team Excellent?",
     answer:
-      "Fees depend on the program (Class 11, Class 12 or dropper) and any scholarship. Module books and CBT mock tests are included, and scholarships of up to 100% are available through the T-MAT exam. Call +91 9942000371 for the current written fee structure.",
+      "Fees depend on the program (Class 11, Class 12 or dropper) and any scholarship. Module books and CBT mock tests are included, and scholarships of up to 100% are available through the TE-MAT exam. Call +91 9942000371 for the current written fee structure.",
   },
   {
     question: "How can I join JEE Advanced coaching at Team Excellent?",
     answer:
-      "Submit an online enquiry, take academic counselling, appear for the T-MAT scholarship test, choose your batch and begin. You can also visit the Saketpuri campus or call +91 9942000371.",
+      "Submit an online enquiry, take academic counselling, appear for the TE-MAT scholarship test, choose your batch and begin. You can also visit the Saketpuri campus or call +91 9942000371.",
   },
   {
     question: "When is JEE Advanced 2027?",

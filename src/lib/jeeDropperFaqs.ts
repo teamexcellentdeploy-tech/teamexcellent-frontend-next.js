@@ -27,6 +27,6 @@ export const JEE_DROPPER_FAQS = [
   {
     question: "What is the fee for JEE dropper coaching?",
     answer:
-      "Contact our Saketpuri, Patna admissions desk at +91 9942000371 for a written fee breakdown. Students can earn up to 100% tuition fee waivers via the T-MAT scholarship exam.",
+      "Contact our Saketpuri, Patna admissions desk at +91 9942000371 for a written fee breakdown. Students can earn up to 100% tuition fee waivers via the TE-MAT scholarship exam.",
   },
 ];

@@ -54,12 +54,12 @@ const JEE_COACHING_FAQS = [
   {
     question: "Are scholarships available for JEE courses?",
     answer:
-      "Yes. The T-MAT scholarship test offers scholarships of up to 100% based on performance. Call +91 9942000371 for the next date.",
+      "Yes. The TE-MAT scholarship test offers scholarships of up to 100% based on performance. Call +91 9942000371 for the next date.",
   },
   {
     question: "What is the fee for JEE coaching in Patna?",
     answer:
-      "Fees vary by program duration and T-MAT scholarship eligibility. Module books and CBT mocks are included; contact our Patna admission desk on +91 9942000371 for the current written fee breakdown and instalment options.",
+      "Fees vary by program duration and TE-MAT scholarship eligibility. Module books and CBT mocks are included; contact our Patna admission desk on +91 9942000371 for the current written fee breakdown and instalment options.",
   },
   {
     question: "How can I take admission to Team Excellent?",

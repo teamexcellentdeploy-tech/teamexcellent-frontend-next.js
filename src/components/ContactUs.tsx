@@ -335,7 +335,7 @@ export default function ContactUs() {
                   href="/scholarship"
                   className="px-3 py-1.5 rounded-lg bg-white border border-zinc-200 text-xs font-semibold text-[#b72e2f] hover:border-[#b72e2f] transition-colors"
                 >
-                  T-MAT Scholarship
+                  TE-MAT Scholarship
                 </Link>
               </div>
             </div>
@@ -365,7 +365,7 @@ export default function ContactUs() {
                 </h3>
                 <p className="text-sm text-zinc-600 mt-2 max-w-md mx-auto">
                   Our Patna academic counselor will reach out shortly with
-                  batch schedules and T-MAT details.
+                  batch schedules and TE-MAT details.
                 </p>
                 <button
                   type="button"
@@ -556,7 +556,7 @@ export default function ContactUs() {
                 <span className="text-xs font-bold text-zinc-500">03</span>
               </div>
               <h3 className="font-bold text-[#1E1B4B] text-base mb-1.5">
-                T-MAT Scholarship &amp; Hostel Help
+                TE-MAT Scholarship &amp; Hostel Help
               </h3>
               <p className="text-xs sm:text-sm text-zinc-700 leading-relaxed">
                 Book your{" "}
@@ -564,7 +564,7 @@ export default function ContactUs() {
                   href="/scholarship"
                   className="font-semibold text-[#522871] underline underline-offset-2"
                 >
-                  T-MAT test slot
+                  TE-MAT test slot
                 </Link>{" "}
                 for up to 100% tuition waivers and get verified hostel options
                 near Bajar Samiti.

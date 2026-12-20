@@ -60,7 +60,7 @@ export default function Result() {
                 href: "/result/jee",
               },
               {
-                title: "T-MAT Scholarship Exam Scorecards",
+                title: "TE-MAT Scholarship Exam Scorecards",
                 date: "Check individual marks by Roll Number",
                 status: "Available",
                 href: "/scholarship",

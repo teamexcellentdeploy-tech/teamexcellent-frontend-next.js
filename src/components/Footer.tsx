@@ -86,7 +86,7 @@ export default function Footer() {
             </h3>
             <p className="text-purple-200 text-sm leading-relaxed">
               Leave your contact details and our Patna academic office will
-              share batch schedules, fee structure, and T-MAT dates.
+              share batch schedules, fee structure, and TE-MAT dates.
             </p>
           </div>
 
@@ -336,7 +336,7 @@ export default function Footer() {
                 href="/scholarship"
                 className="hover:text-white transition-colors"
               >
-                Scholarship (T-MAT)
+                Scholarship (TE-MAT)
               </Link>
             </li>
           </ul>

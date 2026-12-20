@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import WhatsAppButton from "./WhatsAppButton";
+import TematRegistration from "./TematRegistration";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      {children}
+      <TematRegistration>{children}</TematRegistration>
       <WhatsAppButton />
       <Toaster
         position="top-right"

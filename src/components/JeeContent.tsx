@@ -42,7 +42,7 @@ const AT_A_GLANCE = [
   },
   {
     detail: "Scholarship",
-    info: "Up to 100% tuition waiver via T-MAT (free registration)",
+    info: "Up to 100% tuition waiver via TE-MAT (free registration)",
   },
   {
     detail: "Address",
@@ -116,8 +116,8 @@ const WHY_CHOOSE_REASONS = [
   },
   {
     num: "08",
-    title: "Transparent fees & T-MAT scholarships",
-    desc: "Written fee breakdowns and instalment options are shared upfront before enrollment, with merit-based T-MAT scholarships covering up to 100% of tuition.",
+    title: "Transparent fees & TE-MAT scholarships",
+    desc: "Written fee breakdowns and instalment options are shared upfront before enrollment, with merit-based TE-MAT scholarships covering up to 100% of tuition.",
   },
   {
     num: "09",
@@ -146,7 +146,7 @@ const QUICK_COMPARISON_BOX = [
   },
   {
     lookFor: "Scholarships",
-    atTeamExcellent: "Up to 100% tuition waiver via T-MAT (free registration)",
+    atTeamExcellent: "Up to 100% tuition waiver via TE-MAT (free registration)",
   },
   {
     lookFor: "Trial",
@@ -234,22 +234,22 @@ const FEE_PROGRAMS = [
   {
     program: "IIT-JEE Complete Program (Class 11)",
     duration: "2 years",
-    scholarship: "Up to 100% via T-MAT",
+    scholarship: "Up to 100% via TE-MAT",
   },
   {
     program: "JEE Class 12",
     duration: "1 year",
-    scholarship: "Up to 100% via T-MAT",
+    scholarship: "Up to 100% via TE-MAT",
   },
   {
     program: "JEE Droppers batch",
     duration: "1 year",
-    scholarship: "Up to 100% via T-MAT",
+    scholarship: "Up to 100% via TE-MAT",
   },
   {
     program: "Foundation (Classes 6–10)",
     duration: "1 year",
-    scholarship: "Up to 100% via T-MAT",
+    scholarship: "Up to 100% via TE-MAT",
   },
 ];
 
@@ -296,7 +296,7 @@ const JEE_FAQS = [
   {
     question: "What is the fee for JEE coaching in Patna?",
     answer:
-      "Fees vary by institute, programme duration and scholarship eligibility. At Team Excellent, request a written fee breakdown from our Patna admissions desk for your chosen batch, with merit-based scholarships of up to 100% of tuition available through T-MAT.",
+      "Fees vary by institute, programme duration and scholarship eligibility. At Team Excellent, request a written fee breakdown from our Patna admissions desk for your chosen batch, with merit-based scholarships of up to 100% of tuition available through TE-MAT.",
   },
   {
     question: "Does Team Excellent have a JEE dropper batch?",
@@ -327,7 +327,7 @@ const JEE_FAQS = [
   {
     question: "Do you offer a scholarship test?",
     answer:
-      "Yes. T-MAT (Team Excellent Mentorship & Admission Test) offers up to 100% tuition scholarship based on merit. Registration is free, and you can contact us at +91 9942000371 for the next test date.",
+      "Yes. TE-MAT (Team Excellent Mentorship & Admission Test) offers up to 100% tuition scholarship based on merit. Registration is free, and you can contact us at +91 9942000371 for the next test date.",
   },
   {
     question: "Do you offer a free demo class?",
@@ -361,7 +361,7 @@ export default function JeeContent() {
           "Programs, Fees & How to Choose",
           "IIT-JEE Main & Advanced Patna",
           "Class 11, 12 & Dropper Batches",
-          "Free Demo & T-MAT Scholarship",
+          "Free Demo & TE-MAT Scholarship",
         ]}
         subtitle="The best JEE coaching in Patna is the one that fits your target (IIT or NIT), your current class, your budget and your learning style. Team Excellent Career Institute offers IIT-JEE Main & Advanced coaching in Patna for Class 11, Class 12 and dropper students, taught by IITian mentors, with weekly tests, doubt support and personal mentoring."
         accent="plum"
@@ -376,7 +376,7 @@ export default function JeeContent() {
           { label: "At a Glance", href: "#at-a-glance" },
           { label: "How to Choose", href: "#what-to-check" },
           { label: "JEE Programs", href: "#programs" },
-          { label: "Fees & T-MAT", href: "#fees-tmat" },
+          { label: "Fees & TE-MAT", href: "#fees-te-mat" },
           { label: "How We Teach", href: "#how-we-teach" },
           { label: "Enquiry Form", href: "#enquiry-form" },
           { label: "FAQs", href: "#faqs" },
@@ -664,9 +664,9 @@ export default function JeeContent() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-widest text-[#b72e2f]">
-                  Fees &amp; T-MAT Scholarship
+                  Fees &amp; TE-MAT Scholarship
                 </span>
-                <h2 id="fees-tmat" className="text-3xl font-bold text-[#1E1B4B] mt-1 tracking-tight scroll-mt-24">
+                <h2 id="fees-te-mat" className="text-3xl font-bold text-[#1E1B4B] mt-1 tracking-tight scroll-mt-24">
                   JEE coaching fees in Patna
                 </h2>
               </div>
@@ -675,7 +675,7 @@ export default function JeeContent() {
                   href="/scholarship"
                   className="px-4 py-2 rounded-lg bg-[#b72e2f] hover:bg-[#962526] text-white text-xs font-semibold transition-colors"
                 >
-                  Apply for T-MAT Scholarship
+                  Apply for TE-MAT Scholarship
                 </Link>
                 <button
                   type="button"

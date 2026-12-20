@@ -42,7 +42,7 @@ const AT_A_GLANCE = [
   },
   {
     detail: "Scholarship",
-    info: "Up to 100% tuition waiver via T-MAT (free registration)",
+    info: "Up to 100% tuition waiver via TE-MAT (free registration)",
   },
   {
     detail: "Address",
@@ -152,7 +152,7 @@ const IIT_JEE_FAQS = [
   {
     question: "What is the fee for IIT JEE coaching in Patna?",
     answer:
-      "Classroom fees depend on the program duration and scholarship eligibility. Request a written fee breakdown from our Patna admissions desk at +91 9942000371, with merit-based scholarships of up to 100% of tuition available through T-MAT.",
+      "Classroom fees depend on the program duration and scholarship eligibility. Request a written fee breakdown from our Patna admissions desk at +91 9942000371, with merit-based scholarships of up to 100% of tuition available through TE-MAT.",
   },
   {
     question: "Does Team Excellent have a dropper batch for IIT JEE?",
@@ -172,7 +172,7 @@ const IIT_JEE_FAQS = [
   {
     question: "Do you offer a scholarship test?",
     answer:
-      "Yes. T-MAT (Team Excellent Mentorship & Admission Test) offers fee waivers of up to 100% on tuition based on merit. Contact us on +91 9942000371 for upcoming test dates.",
+      "Yes. TE-MAT (Team Excellent Mentorship & Admission Test) offers fee waivers of up to 100% on tuition based on merit. Contact us on +91 9942000371 for upcoming test dates.",
   },
   {
     question: "Can I attend a demo class before joining?",
@@ -522,7 +522,7 @@ export default function IitJeeContent() {
                   href="/scholarship"
                   className="mt-5 text-xs font-semibold text-white underline underline-offset-4 w-fit"
                 >
-                  Check T-MAT Scholarship
+                  Check TE-MAT Scholarship
                 </Link>
               </div>
             </div>

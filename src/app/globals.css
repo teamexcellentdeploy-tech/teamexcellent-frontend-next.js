@@ -53,6 +53,11 @@ a,
   contain-intrinsic-size: auto 550px;
 }
 
+body:has(#te-mat-campaign) [data-site-whatsapp],
+body:has(#te-mat-campaign) #ai-chatbot-root-container {
+  display: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .animate-ping,

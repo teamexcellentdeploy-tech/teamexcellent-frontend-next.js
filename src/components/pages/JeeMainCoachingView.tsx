@@ -51,7 +51,7 @@ const AT_A_GLANCE = [
   },
   {
     detail: "Scholarship",
-    info: "Up to 100% tuition waiver via T-MAT (free registration)",
+    info: "Up to 100% tuition waiver via TE-MAT (free registration)",
   },
   {
     detail: "Address",
@@ -175,7 +175,7 @@ const JEE_MAIN_FAQS = [
   {
     question: "What is the fee for JEE Main coaching in Patna?",
     answer:
-      "Classroom fees depend on the programme duration and scholarship eligibility. At Team Excellent, request a written fee breakdown from our Patna admissions desk at +91 9942000371, with merit-based scholarships of up to 100% of tuition available through T-MAT.",
+      "Classroom fees depend on the programme duration and scholarship eligibility. At Team Excellent, request a written fee breakdown from our Patna admissions desk at +91 9942000371, with merit-based scholarships of up to 100% of tuition available through TE-MAT.",
   },
   {
     question: "Can I get into an NIT through JEE Main?",

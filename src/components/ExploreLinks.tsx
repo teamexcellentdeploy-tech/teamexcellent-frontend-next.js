@@ -227,7 +227,7 @@ export default function ExploreLinks() {
           </InlineLink>{" "}
           and the{" "}
           <InlineLink to="/scholarship" currentPath={currentPath}>
-            T-MAT scholarship test
+            TE-MAT scholarship test
           </InlineLink>
           . Diagnostic practice resources include the{" "}
           <InlineLink to="/rank-predictor" currentPath={currentPath}>

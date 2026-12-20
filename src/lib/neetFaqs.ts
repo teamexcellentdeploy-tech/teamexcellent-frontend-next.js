@@ -7,7 +7,7 @@ export const BEST_NEET_FAQS = [
   {
     question: "Why choose Team Excellent for NEET UG preparation in Patna?",
     answer:
-      "Team Excellent stands out with its 100% NCERT-aligned curriculum, 1-on-1 daily doubt desks, high-yield Daily Practice Problems (DPPs), real OMR-based simulated test series, small batches (35-45 students), and up to 100% scholarship via the T-MAT exam.",
+      "Team Excellent stands out with its 100% NCERT-aligned curriculum, 1-on-1 daily doubt desks, high-yield Daily Practice Problems (DPPs), real OMR-based simulated test series, small batches (35-45 students), and up to 100% scholarship via the TE-MAT exam.",
   },
   {
     question: "What batches are available for NEET coaching at Team Excellent Patna?",
@@ -17,7 +17,7 @@ export const BEST_NEET_FAQS = [
   {
     question: "What is the fee structure for NEET coaching at Team Excellent?",
     answer:
-      "Our fee structure is affordable and transparent. Deserving students can avail up to 100% fee waivers on tuition through the Team Excellent Mentorship & Admission Test (T-MAT).",
+      "Our fee structure is affordable and transparent. Deserving students can avail up to 100% fee waivers on tuition through the Team Excellent Mentorship & Admission Test (TE-MAT).",
   },
   {
     question: "Does Team Excellent provide NEET study material and test series?",
@@ -88,7 +88,7 @@ export const NEET_CLASS_12_FAQS = [
   {
     question: "Can students apply for scholarships in the Class 12 NEET batch?",
     answer:
-      "Yes! Students can participate in our T-MAT (Team Excellent Mentorship & Admission Test) to avail merit-based scholarships up to 100% on tuition fees.",
+      "Yes! Students can participate in our TE-MAT (Team Excellent Mentorship & Admission Test) to avail merit-based scholarships up to 100% on tuition fees.",
   },
   {
     question: "How can I take admission in the NEET Class 12 coaching program?",

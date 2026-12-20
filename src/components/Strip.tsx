@@ -8,7 +8,7 @@ export default function Strip() {
     },
     {
       icon: <Award className="w-4 h-4 shrink-0" />,
-      text: "Up to 100% Scholarship via T-MAT Test",
+      text: "Up to 100% Scholarship via TE-MAT Test",
     },
     {
       icon: <Building2 className="w-4 h-4 shrink-0" />,

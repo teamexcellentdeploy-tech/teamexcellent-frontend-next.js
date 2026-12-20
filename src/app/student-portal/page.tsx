@@ -18,7 +18,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function StudentPortalPage() {
   const name = "AITS Online Practice & Student Scorecards";
   const description =
-    "Access the AITS online practice centre and look up T-MAT scholarship scorecards.";
+    "Access the AITS online practice centre and look up TE-MAT scholarship scorecards.";
 
   const nodes = buildPageGraph({
     path: "/student-portal",

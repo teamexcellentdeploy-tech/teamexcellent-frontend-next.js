@@ -332,7 +332,7 @@ export default function BlogDetail({ initialBlog = null }: { initialBlog?: any }
                                 Class 6–10 Foundation
                             </Link>
                             <Link href="/scholarship" className="px-3.5 py-2 rounded-lg bg-white border border-purple-200 text-[#522871] hover:bg-[#522871] hover:text-white transition-colors">
-                                T-MAT Scholarship Test
+                                TE-MAT Scholarship Test
                             </Link>
                         </div>
                     </section>

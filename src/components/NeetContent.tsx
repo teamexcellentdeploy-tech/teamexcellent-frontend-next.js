@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import EnrollmentForm from "@/components/EnrollmentForm";
 import FAQSection from "@/components/FAQSection";
-import TMatSection from "@/components/TMatSection";
+import TematSection from "@/components/TematSection";
 import StudyMaterialSection from "@/components/StudyMaterialSection";
 
 function NeetContent() {
@@ -68,8 +68,8 @@ function NeetContent() {
       desc: "Weekly pen-and-paper OMR tests simulating real NTA NEET exam hall conditions with detailed micro-level error analysis."
     },
     {
-      title: "Up to 100% T-MAT Scholarship",
-      desc: "Merit-based fee concessions through the Team Excellent Mentorship & Admission Test (T-MAT) for deserving medical aspirants across Bihar."
+      title: "Up to 100% TE-MAT Scholarship",
+      desc: "Merit-based fee concessions through the Team Excellent Mentorship & Admission Test (TE-MAT) for deserving medical aspirants across Bihar."
     }
   ];
 
@@ -101,7 +101,7 @@ function NeetContent() {
     },
     {
       feature: "Scholarship & Fee Transparency",
-      teamExcellent: "Up to 100% tuition waiver via T-MAT Exam with written fee & installment breakdown",
+      teamExcellent: "Up to 100% tuition waiver via TE-MAT Exam with written fee & installment breakdown",
       whatToCheck: "Get total payable fee, study-material charges, and refund terms in writing"
     }
   ];
@@ -205,7 +205,7 @@ function NeetContent() {
     },
     {
       question: "Why choose Team Excellent for NEET UG preparation in Patna?",
-      answer: "Team Excellent stands out with its 100% NCERT-aligned curriculum, 1-on-1 daily doubt desks, high-yield Daily Practice Problems (DPPs), real OMR-based simulated test series, small batches (35-45 students), and up to 100% scholarship via the T-MAT exam."
+      answer: "Team Excellent stands out with its 100% NCERT-aligned curriculum, 1-on-1 daily doubt desks, high-yield Daily Practice Problems (DPPs), real OMR-based simulated test series, small batches (35-45 students), and up to 100% scholarship via the TE-MAT exam."
     },
     {
       question: "What batches are available for NEET coaching at Team Excellent Patna?",
@@ -213,7 +213,7 @@ function NeetContent() {
     },
     {
       question: "What is the fee structure for NEET coaching at Team Excellent?",
-      answer: "Our fee structure is affordable and transparent. Deserving students can avail up to 100% fee waivers on tuition through the Team Excellent Mentorship & Admission Test (T-MAT)."
+      answer: "Our fee structure is affordable and transparent. Deserving students can avail up to 100% fee waivers on tuition through the Team Excellent Mentorship & Admission Test (TE-MAT)."
     },
     {
       question: "Does Team Excellent provide NEET study material and test series?",
@@ -445,8 +445,8 @@ function NeetContent() {
           </div>
         </div>
 
-        {/* T-MAT Scholarship Banner */}
-        <TMatSection theme="red" />
+        {/* TE-MAT Scholarship Banner */}
+        <TematSection theme="red" />
 
         {/* Proven Medical College Selections Banner */}
         <div className="max-w-6xl mx-auto mt-24 bg-gradient-to-r from-[#1e1b4b] via-[#311042] to-[#5B2D7C] text-white rounded-xl p-8 sm:p-12 shadow-xs relative overflow-hidden">
@@ -566,7 +566,7 @@ function NeetContent() {
             </Link>
             , or discover fee concessions on our{" "}
             <Link href="/scholarship" className="text-[#b72e2f] font-bold hover:underline">
-              T-MAT Scholarship Page
+              TE-MAT Scholarship Page
             </Link>
             . For engineering aspirants, explore our{" "}
             <Link href="/iit-jee-coaching-in-patna" className="text-[#522871] font-bold hover:underline">

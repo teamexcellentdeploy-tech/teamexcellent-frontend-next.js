@@ -20,7 +20,7 @@ import {
 import { fetchApprovedReviews, type ReviewItem } from "@/lib/reviewApi";
 
 const ResultsSection = dynamic(() => import("@/components/ResultsSection"));
-const TMatSection = dynamic(() => import("@/components/TMatSection"));
+const TematSection = dynamic(() => import("@/components/TematSection"));
 const CbtSection = dynamic(() => import("@/components/CbtSection"));
 const Testimonials = dynamic(() => import("@/components/Testimonials"));
 const InlineEnquirySection = dynamic(() => import("@/components/InlineEnquirySection"));
@@ -83,7 +83,7 @@ const homepageFaqs = [
   {
     question: "How can I take admission to Team Excellent?",
     answer:
-      "You can apply online, take our T-MAT scholarship exam, or visit our Patna admission desk near NMCH College. Admissions are open for both foundation and entrance batches.",
+      "You can apply online, take our TE-MAT scholarship exam, or visit our Patna admission desk near NMCH College. Admissions are open for both foundation and entrance batches.",
   },
   {
     question: "How can I contact Team Excellent?",
@@ -130,7 +130,7 @@ export default async function HomePage() {
           items={[
             { label: "JEE & NEET Programs", href: "#programs" },
             { label: "Verified Results", href: "#results" },
-            { label: "T-MAT Scholarship", href: "#tmat-scholarship" },
+            { label: "TE-MAT Scholarship", href: "#te-mat-scholarship" },
             { label: "NTA CBT & OMR", href: "#cbt-portal" },
             { label: "Student Reviews", href: "#reviews" },
             { label: "Enquiry Form", href: "#enquiry-form" },
@@ -144,8 +144,8 @@ export default async function HomePage() {
         <div id="results" className="cv-auto scroll-mt-24">
           <ResultsSection />
         </div>
-        <div id="tmat-scholarship" className="cv-auto scroll-mt-24">
-          <TMatSection />
+        <div id="te-mat-scholarship" className="cv-auto scroll-mt-24">
+          <TematSection />
         </div>
         <div className="cv-auto">
           <WhyChooseSection />

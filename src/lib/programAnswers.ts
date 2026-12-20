@@ -4,13 +4,13 @@ export const PROGRAM_ANSWER_SUMMARIES: Record<string, ProgramAnswerProps> = {
   "/best-jee-coaching-in-patna": {
     heading: "JEE Coaching in Patna — Quick Overview (2026–27)",
     answer:
-      "Team Excellent Career Institute in Saketpuri, Patna offers offline classroom coaching for IIT-JEE (Main & Advanced) across 2-year Class 11, 1-year Class 12, and 1-year Dropper batches. Batches are capped around 35–45 students with IITian mentors, daily DPPs, a 1-on-1 doubt desk, weekly NTA CBT mock tests, and up to 100% T-MAT tuition scholarships.",
+      "Team Excellent Career Institute in Saketpuri, Patna offers offline classroom coaching for IIT-JEE (Main & Advanced) across 2-year Class 11, 1-year Class 12, and 1-year Dropper batches. Batches are capped around 35–45 students with IITian mentors, daily DPPs, a 1-on-1 doubt desk, weekly NTA CBT mock tests, and up to 100% TE-MAT tuition scholarships.",
     accent: "plum",
     facts: [
       { label: "Programs", value: "Class 11, 12 & Dropper" },
       { label: "Batch Size", value: "35–45 Students" },
       { label: "Test Pattern", value: "Weekly NTA CBT Mocks" },
-      { label: "Scholarship", value: "Up to 100% via T-MAT" },
+      { label: "Scholarship", value: "Up to 100% via TE-MAT" },
     ],
   },
   "/jee-coaching-in-patna": {
@@ -82,7 +82,7 @@ export const PROGRAM_ANSWER_SUMMARIES: Record<string, ProgramAnswerProps> = {
       { label: "Programs", value: "Class 11, 12 & Dropper" },
       { label: "Batch Size", value: "35–45 Students" },
       { label: "Test Mode", value: "NTA-Pattern OMR Mocks" },
-      { label: "Scholarship", value: "Up to 100% via T-MAT" },
+      { label: "Scholarship", value: "Up to 100% via TE-MAT" },
     ],
   },
   "/neet-coaching-in-patna": {
@@ -130,7 +130,7 @@ export const PROGRAM_ANSWER_SUMMARIES: Record<string, ProgramAnswerProps> = {
       { label: "Target", value: "NEET-UG / AIIMS / Govt. MBBS" },
       { label: "Campus", value: "Saketpuri, Near NMCH, Patna" },
       { label: "Core Focus", value: "NCERT Bio + Physics Accuracy" },
-      { label: "Scholarships", value: "Up to 100% via T-MAT" },
+      { label: "Scholarships", value: "Up to 100% via TE-MAT" },
     ],
   },
 };

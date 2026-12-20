@@ -14,11 +14,11 @@ import {
 
 export const metadata: Metadata = buildPageMetadata({
   title:
-    "Admission Process & T-MAT Scholarship | Team Excellent Career Institute Patna",
+    "Admission Process & TE-MAT Scholarship | Team Excellent Career Institute Patna",
   description:
-    "Apply for admission to Team Excellent Career Institute in Patna for IIT-JEE, NEET UG, and Class 6-10 Foundation courses. Learn about our 5-step admission process, required documents, and up to 100% T-MAT scholarship.",
+    "Apply for admission to Team Excellent Career Institute in Patna for IIT-JEE, NEET UG, and Class 6-10 Foundation courses. Learn about our 5-step admission process, required documents, and up to 100% TE-MAT scholarship.",
   keywords:
-    "Team Excellent admission, T-MAT scholarship test Patna, JEE admission Patna, NEET admission Patna, coaching fees scholarship Bihar",
+    "Team Excellent admission, TE-MAT scholarship test Patna, JEE admission Patna, NEET admission Patna, coaching fees scholarship Bihar",
   path: "/admission",
 });
 

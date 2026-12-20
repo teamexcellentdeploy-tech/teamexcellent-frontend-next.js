@@ -140,7 +140,7 @@ export default function Navbar() {
     },
     {
       to: "/scholarship",
-      title: "T-MAT Scholarship",
+      title: "TE-MAT Scholarship",
       desc: "Up to 100% fee waiver entrance test",
     },
   ];
@@ -180,7 +180,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center px-2.5 py-0.5 rounded bg-white/15 text-white text-[11px] font-semibold tracking-wide border border-white/20">
-              T-MAT 2026–27
+              TE-MAT 2026–27
             </span>
             <span className="hidden sm:inline text-purple-100">
               Admissions open for JEE, NEET &amp; Foundation batches in Patna.
