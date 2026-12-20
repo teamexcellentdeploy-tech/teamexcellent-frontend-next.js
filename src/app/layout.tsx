@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import Image from "next/image";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, Crimson_Pro } from "next/font/google";
 import Providers from "@/components/Providers";
 import VegavanChatbot from "@/components/VegavanChatbot";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import { metaPixelId, metaPixelScript } from "@/lib/metaPixel";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -92,7 +95,27 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakarta.variable} ${crimsonPro.variable} antialiased`}
     >
+      <head>
+        {metaPixelId && (
+          <Script id="meta-pixel" strategy="beforeInteractive">
+            {metaPixelScript}
+          </Script>
+        )}
+      </head>
       <body className="min-h-screen flex flex-col bg-white text-zinc-900 selection:bg-[#522871]/15 selection:text-[#522871]">
+        {metaPixelId && (
+          <noscript>
+            <Image
+              src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+              alt=""
+              width={1}
+              height={1}
+              loading="eager"
+              unoptimized
+              style={{ display: "none" }}
+            />
+          </noscript>
+        )}
         <Providers>{children}</Providers>
         <VegavanChatbot />
         <GoogleAnalytics />

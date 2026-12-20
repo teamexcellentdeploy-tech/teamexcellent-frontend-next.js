@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
 import WhatsAppButton from "./WhatsAppButton";
 import TematRegistration from "./TematRegistration";
+import { trackMetaPageView } from "@/lib/metaPixel";
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname) trackMetaPageView();
+  }, [pathname]);
+
 
   useEffect(() => {
     const handleLogout = () => {
