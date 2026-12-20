@@ -39,9 +39,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 Use `/te-mat` as the ad destination. The form saves leads through the enrollment API and opens `/te-mat/thank-you` after a successful submission.
 
-Set these public environment variables on the deployment and rebuild:
+The campaign uses Meta Pixel `1574025073823257` and sends a `Lead` after a saved registration.
 
-- `NEXT_PUBLIC_META_PIXEL_ID` accepts the numeric Meta Pixel ID. The campaign sends `PageView` and sends `Lead` after a saved registration.
+- `NEXT_PUBLIC_META_PIXEL_ID` can override the default with a different numeric Meta Pixel ID.
 - `NEXT_PUBLIC_GTM_ID` accepts a web container ID beginning with `GTM-`. Create a Custom Event trigger named `te_mat_registration_success` for the conversion tags you want to run through GTM.
 
-For a given Meta Pixel ID, use either the direct integration or a Meta tag inside GTM to record the lead. The built-in conversion payload contains only the event and form names.
+Configure the Meta Lead event in one place per Pixel ID to avoid duplicate reporting. The GTM conversion payload contains only the event and form names.

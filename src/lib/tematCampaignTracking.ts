@@ -12,13 +12,15 @@ type TrackingWindow = Window & {
   _fbq?: MetaPixel;
 };
 
-const pixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const configuredPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || "1574025073823257";
+const pixelId = /^\d+$/.test(configuredPixelId) ? configuredPixelId : undefined;
+export { pixelId as tematMetaPixelId };
 const containerId = process.env.NEXT_PUBLIC_GTM_ID;
 let pixelInitialized = false;
 let tagManagerInitialized = false;
 
 function getMetaPixel() {
-  if (!pixelId || !/^\d+$/.test(pixelId)) return;
+  if (!pixelId) return;
 
   const tracking = window as TrackingWindow;
   if (!tracking.fbq) {
