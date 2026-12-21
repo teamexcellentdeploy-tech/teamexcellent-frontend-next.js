@@ -37,7 +37,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## TE-MAT ad campaign
 
-Use `/te-mat` as the ad destination. The form saves leads through the enrollment API and opens `/te-mat/thank-you` after a successful submission.
+Use `/te-mat` as the ad destination. The form tags each submission as a TE-MAT landing page lead and opens `/te-mat/thank-you` after it is saved. View those registrations in the **Ads Leads** section of the Admin Dashboard (`/admin#ads-leads`).
 
 The site loads Meta Pixel `1574025073823257` in the document head. The TE-MAT campaign sends a `Lead` after a saved registration.
 

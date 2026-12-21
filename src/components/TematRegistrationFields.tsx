@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { submitEnrollment } from "@/lib/enrollmentApi";
+import { submitEnrollment, submitTematRegistration } from "@/lib/enrollmentApi";
 
 const classes = [
   "Class 6",
@@ -64,15 +64,16 @@ export default function TematRegistrationFields({
     setError("");
     setLoading(true);
     try {
-      await submitEnrollment({
-        fullName,
-        mobileNumber,
-        city,
-        email,
-        currentClass,
-        course: "TE-MAT (" + currentClass + ")",
-        query: "Registered through TE-MAT Scholarship " + source,
-      });
+      const registration = { fullName, mobileNumber, city, email, currentClass };
+      if (source === "Landing Page") {
+        await submitTematRegistration(registration);
+      } else {
+        await submitEnrollment({
+          ...registration,
+          course: "TE-MAT (" + currentClass + ")",
+          query: "Registered through TE-MAT Scholarship Popup",
+        });
+      }
     } catch (error) {
       console.error("TE-MAT registration failed:", error);
       setError("We couldn’t complete your registration. Please try again.");

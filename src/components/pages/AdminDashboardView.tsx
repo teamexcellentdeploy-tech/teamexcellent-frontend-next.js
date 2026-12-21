@@ -24,6 +24,7 @@ import { fetchAllReviewsAdmin } from "@/lib/reviewApi";
 import { fetchAllCareers } from "@/lib/careerApi";
 import { fetchCounselingRequests } from "@/lib/counselingApi";
 import AdminNav from "@/components/AdminNav";
+import AdminEnrollmentsView from "@/components/pages/AdminEnrollmentsView";
 import toast from "react-hot-toast";
 
 export default function AdminDashboard() {
@@ -191,6 +192,8 @@ export default function AdminDashboard() {
               </Link>
             </div>
           </div>
+
+          <AdminEnrollmentsView temat />
 
           {loading ? (
             <div className="space-y-6">

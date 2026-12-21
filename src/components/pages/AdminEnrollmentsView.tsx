@@ -2,15 +2,29 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from "next/navigation";
-import { Trash2, ExternalLink, Calendar, User, Phone, Mail, MapPin, BookOpen, Search, Download, Sparkles } from 'lucide-react';
+import { Trash2, RefreshCw, Calendar, User, Phone, Mail, MapPin, Search, Download, Sparkles } from 'lucide-react';
 import { fetchEnrollments, deleteEnrollment, updateEnrollmentStatus } from "@/lib/enrollmentApi";
 import AdminNav from "@/components/AdminNav";
 import toast from 'react-hot-toast';
 
-export default function AdminEnrollments() {
+type Lead = {
+    _id: string;
+    fullName: string;
+    mobileNumber: string;
+    email?: string;
+    course: string;
+    city: string;
+    query?: string;
+    status?: string;
+    createdAt: string;
+};
+
+export default function AdminEnrollments({ temat = false }: { temat?: boolean }) {
     const router = useRouter();
-    const [enrollments, setEnrollments] = useState<any[]>([]);
+    const [enrollments, setEnrollments] = useState<Lead[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(false);
+    const [refreshCount, setRefreshCount] = useState(0);
     const [searchTerm, setSearchTerm] = useState('');
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
@@ -18,49 +32,59 @@ export default function AdminEnrollments() {
     useEffect(() => {
         const token = localStorage.getItem('adminToken');
         if (!token) {
-            toast.error('Please login as admin');
-            router.push('/admin-login');
+            if (!temat) {
+                toast.error('Please login as admin');
+                router.push('/admin-login');
+            }
             return;
         }
-        loadEnrollments();
-    }, []);
+        let active = true;
+        fetchEnrollments(temat)
+            .then(data => {
+                if (!active) return;
+                setEnrollments(data.enrollments.map((enrollment: Lead) => ({
+                    ...enrollment,
+                    course: enrollment.course.replace(/\bte?-mat\b/gi, 'TE-MAT'),
+                    query: enrollment.query?.replace(/^Registered through te?-mat Scholarship Popup$/i, 'Registered through TE-MAT Scholarship Popup'),
+                })));
+            })
+            .catch(error => {
+                if (!active) return;
+                console.error('Error loading leads:', error);
+                setLoadError(true);
+            })
+            .finally(() => {
+                if (active) setLoading(false);
+            });
 
-    const loadEnrollments = async () => {
-        try {
-            setLoading(true);
-            const data = await fetchEnrollments();
-            setEnrollments(data.enrollments.map(enrollment => ({
-                ...enrollment,
-                course: enrollment.course.replace(/\bte?-mat\b/gi, 'TE-MAT'),
-                query: enrollment.query?.replace(/^Registered through te?-mat Scholarship Popup$/i, 'Registered through TE-MAT Scholarship Popup'),
-            })));
-        } catch (error) {
-            console.error('Error loading enrollments:', error);
-            toast.error('Failed to load enrollments');
-        } finally {
-            setLoading(false);
-        }
+        return () => { active = false; };
+    }, [refreshCount, router, temat]);
+
+    const refreshEnrollments = () => {
+        setLoading(true);
+        setLoadError(false);
+        setRefreshCount(count => count + 1);
     };
 
-    const handleDelete = async (id) => {
-        if (!window.confirm('Are you sure you want to delete this enrollment?')) return;
+    const handleDelete = async (id: string) => {
+        if (!window.confirm(temat ? 'Delete this TE-MAT registration?' : 'Are you sure you want to delete this enrollment?')) return;
 
         try {
-            await deleteEnrollment(id);
-            toast.success('Enrollment deleted');
+            await deleteEnrollment(id, temat);
+            toast.success(temat ? 'Registration deleted' : 'Enrollment deleted');
             setEnrollments(prev => prev.filter(e => e._id !== id));
-        } catch (error) {
+        } catch {
             toast.error('Failed to delete');
         }
     };
 
-    const updateLocalStatus = (id, newStatus) => {
+    const updateLocalStatus = (id: string, newStatus: string) => {
         setEnrollments(prev => prev.map(e => e._id === id ? { ...e, status: newStatus } : e));
     };
 
-    const handleStatusSubmit = async (id, newStatus) => {
+    const handleStatusSubmit = async (id: string, newStatus: string) => {
         try {
-            await updateEnrollmentStatus(id, newStatus);
+            await updateEnrollmentStatus(id, newStatus, temat);
             toast.success('Status updated');
         } catch (error) {
             console.error('Error updating status:', error);
@@ -93,7 +117,7 @@ export default function AdminEnrollments() {
         return true;
     });
 
-    const formatDate = (dateString) => {
+    const formatDate = (dateString: string) => {
         return new Date(dateString).toLocaleDateString('en-GB', {
             day: '2-digit',
             month: 'short',
@@ -123,33 +147,36 @@ export default function AdminEnrollments() {
         const encodedUri = encodeURI(csvContent);
         const link = document.createElement("a");
         link.setAttribute("href", encodedUri);
-        link.setAttribute("download", `enrollments_${new Date().toLocaleDateString()}.csv`);
+        link.setAttribute("download", `${temat ? 'temat_registrations' : 'enrollments'}_${new Date().toISOString().slice(0, 10)}.csv`);
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
     };
 
-    return (
-        <div className="min-h-screen bg-gray-50 flex flex-col lg:flex-row">
-            <AdminNav />
-            <main className="flex-1 min-w-0 lg:ml-64 p-4 md:p-8 pt-20 lg:pt-8">
+    const Heading = temat ? 'h2' : 'h1';
+    const content = (
                 <div className="max-w-7xl mx-auto">
                     {/* Header Controls */}
                     <div className="bg-white rounded-2xl shadow-sm p-6 mb-8 flex flex-col md:flex-row justify-between items-center gap-4 border border-gray-100">
                         <div>
-                            <h1 className="text-3xl font-extrabold text-[#0B0B45] mb-1">Student Enrollments</h1>
-                            <p className="text-gray-500">Manage and track incoming admission leads ({filteredEnrollments.length})</p>
+                            <Heading id={temat ? 'ads-leads-heading' : undefined} className="text-3xl font-extrabold text-[#0B0B45] mb-1">{temat ? 'Ads Leads' : 'Student Enrollments'}</Heading>
+                            <p className="text-gray-500">
+                                {temat ? 'Registrations from the TE-MAT landing page' : 'Manage and track incoming admission leads'} ({filteredEnrollments.length})
+                            </p>
                         </div>
                         <div className="flex gap-4 w-full md:w-auto">
                             <button
-                                onClick={loadEnrollments}
+                                onClick={refreshEnrollments}
+                                disabled={loading}
                                 className="p-3 text-[#5B2D7C] hover:bg-purple-50 rounded-xl transition-all"
                                 title="Refresh data"
+                                aria-label="Refresh data"
                             >
-                                <ExternalLink size={24} />
+                                <RefreshCw size={24} />
                             </button>
                             <button
                                 onClick={downloadCSV}
+                                disabled={loading || loadError || filteredEnrollments.length === 0}
                                 className="flex items-center gap-2 px-6 py-3 bg-[#16a34a] text-white rounded-xl font-bold hover:bg-[#15803d] transition-all shadow-md"
                             >
                                 <Download size={20} /> Export CSV
@@ -164,7 +191,7 @@ export default function AdminEnrollments() {
                             <p className="text-4xl font-bold text-[#5B2D7C]">{enrollments.length}</p>
                         </div>
                         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
-                            <h3 className="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Today's Leads</h3>
+                            <h3 className="text-gray-500 text-sm font-semibold uppercase tracking-wider mb-2">Today&apos;s Leads</h3>
                             <p className="text-4xl font-bold text-[#b72e2f]">
                                 {enrollments.filter(e => new Date(e.createdAt).toDateString() === new Date().toDateString()).length}
                             </p>
@@ -225,10 +252,12 @@ export default function AdminEnrollments() {
                             <div className="py-20 flex justify-center items-center">
                                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5B2D7C]"></div>
                             </div>
+                        ) : loadError ? (
+                            <p role="alert" className="py-12 text-center text-red-700">Could not load {temat ? 'registrations' : 'enrollments'}. Refresh to try again.</p>
                         ) : filteredEnrollments.length === 0 ? (
                             <div className="py-20 text-center text-gray-500">
                                 <User size={48} className="mx-auto mb-4 opacity-20" />
-                                <p className="text-xl">No enrollments found matching your criteria.</p>
+                                <p className="text-xl">No {temat ? 'registrations' : 'enrollments'} found matching your criteria.</p>
                             </div>
                         ) : (
                             <div className="overflow-x-auto w-full">
@@ -237,7 +266,7 @@ export default function AdminEnrollments() {
                                         <tr>
                                             <th className="px-3 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider w-[24%]">Student Details</th>
                                             <th className="px-3 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider w-[18%]">Contact Info</th>
-                                            <th className="px-3 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider w-[18%]">Course & Goal</th>
+                                            <th className="px-3 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider w-[18%]">{temat ? 'Current Class' : 'Course & Goal'}</th>
                                             <th className="px-3 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider w-[12%]">Location</th>
                                             <th className="px-3 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider w-[24%]">Status / Notes</th>
                                             <th className="px-3 py-3 text-xs font-bold text-gray-400 uppercase tracking-wider text-right w-[4%]">Actions</th>
@@ -284,11 +313,11 @@ export default function AdminEnrollments() {
                                                         : 'bg-blue-50 text-blue-700'
                                                     }`}>
                                                         {e.course.includes('TE-MAT') && <Sparkles size={12} className="text-yellow-600 animate-pulse" />}
-                                                        {e.course}
+                                                        {temat ? e.course.replace(/^TE-MAT \((.*)\)$/, '$1') : e.course}
                                                     </span>
-                                                    {e.query && (
+                                                    {!temat && e.query && (
                                                         <div className="max-w-xs text-xs text-gray-500 italic line-clamp-2" title={e.query}>
-                                                            "{e.query}"
+                                                            &quot;{e.query}&quot;
                                                         </div>
                                                     )}
                                                 </td>
@@ -325,6 +354,17 @@ export default function AdminEnrollments() {
                         )}
                     </div>
                 </div>
+    );
+
+    if (temat) {
+        return <section id="ads-leads" aria-labelledby="ads-leads-heading" className="scroll-mt-20 lg:scroll-mt-6">{content}</section>;
+    }
+
+    return (
+        <div className="min-h-screen bg-gray-50 flex flex-col lg:flex-row">
+            <AdminNav />
+            <main className="flex-1 min-w-0 lg:ml-64 p-4 md:p-8 pt-20 lg:pt-8">
+                {content}
             </main>
         </div>
     );

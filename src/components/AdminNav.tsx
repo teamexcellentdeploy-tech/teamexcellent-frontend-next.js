@@ -13,6 +13,7 @@ import {
   Menu,
   X,
   Award,
+  ClipboardList,
   PhoneCall,
   ExternalLink,
 } from "lucide-react";
@@ -22,6 +23,7 @@ import TeamExcellent from "@/assets/TeamExcellent.webp";
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/enrollments", label: "Enrollments", icon: Users, exact: false },
+  { href: "/admin#ads-leads", label: "Ads Leads", icon: ClipboardList, exact: false },
   { href: "/admin/counseling", label: "Counseling", icon: PhoneCall, exact: false },
   { href: "/admin/marks", label: "Marks & Results", icon: Award, exact: false },
   { href: "/admin/blogs", label: "Blogs", icon: FileText, exact: false },
